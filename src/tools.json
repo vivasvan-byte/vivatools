@@ -285,5 +285,61 @@
     "category": "nepali",
     "description": "Planned VAT-inclusive and exclusive calculations with configurable 13% preset and NPR totals.",
     "status": "available"
+  },
+  {
+    "id": "pdf-protect",
+    "name": "Protect PDF with Password",
+    "category": "pdf",
+    "description": "Protect PDF with Password",
+    "status": "available"
+  },
+  {
+    "id": "pdf-unlock",
+    "name": "Unlock PDF with Known Password",
+    "category": "pdf",
+    "description": "Unlock PDF with Known Password",
+    "status": "available"
+  },
+  {
+    "id": "pdf-metadata",
+    "name": "PDF Metadata Viewer and Remover",
+    "category": "pdf",
+    "description": "PDF Metadata Viewer and Remover",
+    "status": "available"
+  },
+  {
+    "id": "pdf-to-png",
+    "name": "PDF to PNG",
+    "category": "pdf",
+    "description": "PDF to PNG",
+    "status": "available"
+  },
+  {
+    "id": "pdf-png-to-pdf",
+    "name": "PNG to PDF",
+    "category": "pdf",
+    "description": "PNG to PDF",
+    "status": "available"
+  },
+  {
+    "id": "pdf-page-size",
+    "name": "PDF Page Size and Margin Adjustment",
+    "category": "pdf",
+    "description": "PDF Page Size and Margin Adjustment",
+    "status": "available"
+  },
+  {
+    "id": "pdf-grayscale",
+    "name": "PDF Grayscale Converter",
+    "category": "pdf",
+    "description": "PDF Grayscale Converter",
+    "status": "available"
+  },
+  {
+    "id": "pdf-contact-sheet",
+    "name": "PDF Contact Sheet Generator",
+    "category": "pdf",
+    "description": "PDF Contact Sheet Generator",
+    "status": "available"
   }
 ]

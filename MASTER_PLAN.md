@@ -8,9 +8,9 @@ Process files locally wherever feasible. Never upload user files silently; any f
 ## Scope
 Nine categories: PDF Tools, Image Tools, Word Tools, Excel Tools, PowerPoint Tools, Office Productivity Tools, AI Productivity Tools, File Utilities, Nepali Utilities.
 
-Long-term target: approximately 160 entries across these categories, implemented through shared engines rather than duplicate processing code. This is a direction, not a release promise.
+Prioritize essential, practical tools over tool count. No numerical expansion target. Standalone Word, Excel and PowerPoint categories are deferred; preserve the existing Office Productivity tools.
 
-Initial release: exactly 41 functional tools: 12 PDF, 12 Image, 8 Office Productivity and 9 Nepali Utilities. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
+Preserved baseline: 41 functional tools (12 PDF, 12 Image, 8 Office Productivity, 9 Nepali Utilities). Authorized essentials expansion: Milestone A adds eight PDF tools; Milestone B targets eight image tools, with honest deferral of unreliable implementations. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
 
 Future flagships: Document Scanner, Passport Photo Maker, Business Document Studio, Bulk Certificate Generator, Bulk ID Card Generator, Local OCR, Local AI Document Assistance, Reusable Multi-tool Workflows.
 

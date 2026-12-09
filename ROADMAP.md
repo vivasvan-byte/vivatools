@@ -1,6 +1,6 @@
 # Roadmap and acceptance gates
 
-Each phase requires explicit authorization. Planned does not mean implemented. The initial release remains the 41 registry entries; future phases may establish capabilities without expanding that release.
+Each phase requires explicit authorization. Planned does not mean implemented. Practical essentials take priority over tool count. Preserve the original 41; the separately authorized essentials milestones expand the canonical registry.
 
 | Phase | Boundary | Acceptance criteria |
 |---|---|---|
@@ -8,7 +8,7 @@ Each phase requires explicit authorization. Planned does not mean implemented. T
 | 01 Foundation and design system | App shell, routes, localization, themes, design primitives, test harness, engine contracts | Accessible keyboard navigation; English/Nepali and light/dark layouts on mobile/desktop; lazy route loading; meaningful smoke tests; dependency review recorded; no fake working tools |
 | 02 PDF | Twelve initial PDF tools | Fixture-based output/content/order checks; encryption and malformed-input errors; bounded batches; honest compression results and cleanup |
 | 03 Image | Twelve initial image tools | Pixel dimensions, orientation, format, alpha and metadata checks; batch isolation; memory/cancellation checks across supported browsers |
-| 04 Word, Excel, PowerPoint | Evaluate and build approved shared office capabilities | Exact formats and fidelity limits documented; generated files reopen in target readers; dependency licenses reviewed; no expansion of initial 41 without approval |
+| 04 Word, Excel, PowerPoint — deferred | No standalone tools implemented in this scope | Revisit only with explicit authorization; existing Office Productivity tools preserved |
 | 05 Office productivity | Eight initial office tools | Correct arithmetic and totals; usable exports; validated QR outputs; Unicode text and accessible form coverage |
 | 06 Nepali utilities | Nine initial Nepali tools (including Nepal VAT Calculator) | Vetted, licensed calendar/mapping data; round-trip and boundary fixtures within explicit range; Nepal timezone handling; documented lossy cases |
 | 07 File utilities | Approved future file capabilities and reusable archive/export support | Explicit approved scope; safe filenames, bounded archives and path handling; no unapproved initial-release entries |
@@ -28,3 +28,6 @@ The user authorized Phase 05 Office Productivity after Phase 03; Phase 04 Word/E
 
 ## Phase 06 implementation record
 All nine Nepali Utilities implemented under separate user authorization; fixed licensed data and limits in NEPALI_DATA.md. Phase 10 My Toolkit & Quick Access remains future-only. Phase 11 cross-browser release qualification and Phase 12 deployment are not part of this milestone.
+
+## Authorized essentials milestones after Phase 06
+A: password protection, known-owner-password unlock, Info/XMP metadata, PDF↔PNG, page sizing/margins, raster grayscale, contact sheets. B: passport photo/sheets, bidirectional Base64, DPI metadata, color picker, reliable solid-background removal, color adjustments, flip/mirror and collage. Focused tests and local checkpoint per milestone; one combined regression run at the end. Defer unreliable implementations explicitly. Word/Excel/PowerPoint are deferred; Phase 10 My Toolkit & Quick Access remains unchanged. No deployment authorized.

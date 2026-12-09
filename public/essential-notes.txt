@@ -1,0 +1,19 @@
+# Essential tools — scope, sources and limitations
+
+Revised scope prioritizes useful capabilities rather than a tool-count target. Preserve the original 41. Standalone Word, Excel and PowerPoint categories are deferred; existing Office Productivity tools remain. Phase 10 My Toolkit & Quick Access remains future-only. No uploads, backend, paid APIs, deployment or remote repository.
+
+## Milestone A — eight PDF tools
+
+Reuse existing pdf-lib/PDF.js loading, validation/rendering and image decoding. New functionality is isolated under src/essential. Input/output bounded to 20 MiB, one PDF with at most 50 pages, or up to 20 PNGs (12 MP each / 24 MP aggregate). Rendered pages have existing 16 MP/8192 px limits. Heavy QPDF/vector work uses a terminable worker; raster work uses cancellable PDF.js tasks and sequential canvases. Temporary URLs, canvases and workers are released. Input files remain untouched.
+
+- Protect: genuine AES-256, PDF revision 6. User/open and owner passwords are deliberately the same. New passwords accept 8–64 printable ASCII characters without spaces. Passwords are cleared after processing and never persisted/logged; JavaScript cannot guarantee memory erasure. Existing encryption rejected. Keep the password; there is no recovery service.
+- Unlock: requires a nonempty correct **owner** password, checked against QPDF's ownerpasswordmatched result before decrypting. A user-only password is rejected, even if it opens the document. No brute force or permissions bypass. Corrupt, unencrypted or out-of-limit files fail.
+- Metadata: view decoded document Info and XMP-reference counts; download JSON or remove document Info/XMP. QPDF retains Info date fields under --remove-info, so we explicitly delete the remaining Info reference and garbage-collect unreferenced objects, then re-open and verify absence. Residual Metadata references cause failure. Does not remove visible content, annotations, attachments, image EXIF, or all forensic identifiers; not redaction/anonymization. Metadata is displayed as plain text, never injected markup.
+- PDF to PNG: every page rendered on white, configurable 72–150 DPI. PNG to PDF: static PNG, transparency preserved, normalized through existing browser decoding, selected DPI 72–600 determines physical page dimensions; no extra pixels invented.
+- Page sizing/margins: custom 20–1000 mm dimensions, minimum margins, proportional fit/centering, crop-box and right-angle rotation support. Vector page artwork and text survive; page-level annotations, forms, links, bookmarks and signatures do not transfer into the new wrappers.
+- Grayscale: explicit 72–150 DPI raster grayscale PDF. Searchable text/vector structure/forms/links are not retained. Contact sheet: numbered raster thumbnails, A4, four rows and 1–6 columns, automatic pagination. No lossless/quality-preservation claim.
+- Every PDF modification may invalidate signatures. Preview shows the first output page (protect previews original page artwork); preview is not a full document audit.
+
+## Dependency review
+
+Pinned @arshad-shah/qpdf-wasm 0.1.0, [upstream source](https://github.com/arshad-shah/qpdf-wasm), MIT wrapper. Bundled QPDF 12.2.0 Apache-2.0, zlib 1.3.1 zlib license, libjpeg-turbo 3.1.0 BSD/IJG, Emscripten MIT/NCSA. No runtime npm transitive dependencies. Exact complete package notices copied to public/essential-third-party-notices.txt. About 2.824 MB WASM (~776 kB gzip), lazy-loaded from the local app only for encryption/unlock/metadata removal. The wrapper is new; acceptance includes actual browser worker encryption/decryption, wrong-password and restricted-user rejection. npm install audit: no known vulnerabilities. Browser build externalizes Node-only branches; verified browser flows do not execute them. No model dependency is used in Milestone A.

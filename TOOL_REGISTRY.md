@@ -1,6 +1,6 @@
 # Initial tool registry
 
-All 41 entries (12 PDF, 12 Image, 8 Office and 9 Nepali) are **available** after fixture and browser tests. Nepali data sources, supported ranges and conversion limits are documented in NEPALI_DATA.md. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
+All 49 entries (20 PDF, 12 Image, 8 Office and 9 Nepali) are **available** after fixture and browser tests. Nepali data sources, supported ranges and conversion limits are documented in NEPALI_DATA.md. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
 
 | Stable ID | Tool | Category | Processing approach | Candidate dependencies | Limitations / acceptance focus | Status |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,16 @@ All 41 entries (12 PDF, 12 Image, 8 Office and 9 Nepali) are **available** after
 | nepali-land-area | Nepali Land Area Converter | Nepali Utilities | Exact rational area and normalized compound output | Documented Nepal factors; native BigInt | 12 units; half-up display at 6 decimals; not official survey | Available |
 | nepali-vat | Nepal VAT Calculator | Nepali Utilities | Inclusive/exclusive paisa-exact VAT calculations | Existing Office decimal/round/money helpers | 13% preset; 0–100% rate; half-up; calculation not tax advice | Available |
 
-Totals: PDF 12 + Image 12 + Office Productivity 8 + Nepali Utilities 9 = 41. Shared engines reduce implementation duplication without merging tool IDs. Future tools receive new IDs only after scope approval.
+| pdf-protect | Protect PDF with Password | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-unlock | Unlock PDF with Known Password | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-metadata | PDF Metadata Viewer and Remover | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-to-png | PDF to PNG | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-png-to-pdf | PNG to PDF | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-page-size | PDF Page Size and Margin Adjustment | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-grayscale | PDF Grayscale Converter | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+| pdf-contact-sheet | PDF Contact Sheet Generator | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
+
+Totals: PDF 20 + Image 12 + Office Productivity 8 + Nepali Utilities 9 = 49. Shared engines reduce implementation duplication without merging tool IDs. Future tools receive new IDs only after scope approval.
 
 ## Phase 02 shared limits
 PDF input is rejected if encrypted, invalid, larger than 40 MiB total, or over 200 pages. At most 20 files; outputs capped at 40 MiB. No uploads. Processing uses a cancellable worker; PDF.js render/text work supports task cancellation. Page copying may lose document-level forms/bookmarks; edits invalidate signatures. JPEG input embeds original pixels (EXIF orientation not applied). PDF text extraction is not OCR. The remaining categories stay planned.
