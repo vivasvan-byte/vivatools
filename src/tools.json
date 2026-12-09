@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Merge PDF",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Copy selected pages into new document",
+    "id": "pdf-merge"
+  },
+  {
+    "name": "Split PDF",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Create files from validated page ranges",
+    "id": "pdf-split"
+  },
+  {
+    "name": "Rotate PDF",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Apply page rotation metadata",
+    "id": "pdf-rotate"
+  },
+  {
+    "name": "Organize PDF",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Thumbnail preview and ordered page copy",
+    "id": "pdf-organize"
+  },
+  {
+    "name": "Delete PDF Pages",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Copy remaining pages",
+    "id": "pdf-delete-pages"
+  },
+  {
+    "name": "Extract PDF Pages",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Copy chosen pages into one output",
+    "id": "pdf-extract-pages"
+  },
+  {
+    "name": "JPG to PDF",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Embed images on sized pages",
+    "id": "pdf-jpg-to-pdf"
+  },
+  {
+    "name": "PDF to JPG",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Render pages then encode JPEG",
+    "id": "pdf-to-jpg"
+  },
+  {
+    "name": "PDF Watermark",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Add user-chosen text/image overlay",
+    "id": "pdf-watermark"
+  },
+  {
+    "name": "PDF Page Numbers",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Draw numbers with configurable start/position",
+    "id": "pdf-page-numbers"
+  },
+  {
+    "name": "PDF Text Extraction",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Extract text layer into text output",
+    "id": "pdf-text-extract"
+  },
+  {
+    "name": "Basic PDF Compression",
+    "status": "planned",
+    "category": "pdf",
+    "description": "Best-effort structural reserialization; optional explicitly lossy raster path",
+    "id": "pdf-compress-basic"
+  },
+  {
+    "name": "Compress Image",
+    "status": "planned",
+    "category": "image",
+    "description": "Decode and re-encode with selected quality",
+    "id": "image-compress"
+  },
+  {
+    "name": "Resize Image",
+    "status": "planned",
+    "category": "image",
+    "description": "Scale to explicit dimensions/aspect policy",
+    "id": "image-resize"
+  },
+  {
+    "name": "Crop Image",
+    "status": "planned",
+    "category": "image",
+    "description": "Export selected pixel rectangle",
+    "id": "image-crop"
+  },
+  {
+    "name": "Rotate Image",
+    "status": "planned",
+    "category": "image",
+    "description": "Transform canvas and resize bounds",
+    "id": "image-rotate"
+  },
+  {
+    "name": "JPG to PNG",
+    "status": "planned",
+    "category": "image",
+    "description": "Decode JPEG and encode PNG",
+    "id": "image-jpg-to-png"
+  },
+  {
+    "name": "PNG to JPG",
+    "status": "planned",
+    "category": "image",
+    "description": "Flatten alpha on chosen background, encode JPEG",
+    "id": "image-png-to-jpg"
+  },
+  {
+    "name": "Convert to WebP",
+    "status": "planned",
+    "category": "image",
+    "description": "Re-encode static supported image",
+    "id": "image-to-webp"
+  },
+  {
+    "name": "Remove Image Metadata",
+    "status": "planned",
+    "category": "image",
+    "description": "Decode pixels, normalize orientation, re-encode and inspect",
+    "id": "image-remove-metadata"
+  },
+  {
+    "name": "Image Watermark",
+    "status": "planned",
+    "category": "image",
+    "description": "Composite user text/logo and export",
+    "id": "image-watermark"
+  },
+  {
+    "name": "Batch Image Resize",
+    "status": "planned",
+    "category": "image",
+    "description": "Queue shared resize engine and package outputs",
+    "id": "image-batch-resize"
+  },
+  {
+    "name": "Batch Image Rename",
+    "status": "planned",
+    "category": "image",
+    "description": "Rename exported copies without changing bytes",
+    "id": "image-batch-rename"
+  },
+  {
+    "name": "Image Comparison",
+    "status": "planned",
+    "category": "image",
+    "description": "Side-by-side/slider and optional pixel difference",
+    "id": "image-compare"
+  },
+  {
+    "name": "Invoice Generator",
+    "status": "planned",
+    "category": "office",
+    "description": "Validated structured template and downloadable document",
+    "id": "office-invoice"
+  },
+  {
+    "name": "Quotation Generator",
+    "status": "planned",
+    "category": "office",
+    "description": "Shared business template engine",
+    "id": "office-quotation"
+  },
+  {
+    "name": "Receipt Generator",
+    "status": "planned",
+    "category": "office",
+    "description": "Shared receipt template and export",
+    "id": "office-receipt"
+  },
+  {
+    "name": "CV Builder",
+    "status": "planned",
+    "category": "office",
+    "description": "Structured sections and paginated PDF",
+    "id": "office-cv"
+  },
+  {
+    "name": "Certificate Generator",
+    "status": "planned",
+    "category": "office",
+    "description": "Layout text and optional artwork in template",
+    "id": "office-certificate"
+  },
+  {
+    "name": "QR Code Generator",
+    "status": "planned",
+    "category": "office",
+    "description": "Encode supplied text locally, export image",
+    "id": "office-qr"
+  },
+  {
+    "name": "Word Counter",
+    "status": "planned",
+    "category": "office",
+    "description": "Unicode-aware text segmentation",
+    "id": "office-word-count"
+  },
+  {
+    "name": "Percentage Calculator",
+    "status": "planned",
+    "category": "office",
+    "description": "Pure numeric calculations",
+    "id": "office-percentage"
+  },
+  {
+    "name": "BS to AD Date Converter",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Lookup validated BS month-length data",
+    "id": "nepali-bs-to-ad"
+  },
+  {
+    "name": "AD to BS Date Converter",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Invert shared date mapping",
+    "id": "nepali-ad-to-bs"
+  },
+  {
+    "name": "Nepali Calendar",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Shared BS/AD engine renders month grid",
+    "id": "nepali-calendar"
+  },
+  {
+    "name": "Preeti to Unicode",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Context-sensitive glyph mapping and reordering",
+    "id": "nepali-preeti-to-unicode"
+  },
+  {
+    "name": "Unicode to Preeti",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Reverse mapping with explicit warnings",
+    "id": "nepali-unicode-to-preeti"
+  },
+  {
+    "name": "Age Calculator",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Calendar-aware difference from birth date to reference date",
+    "id": "nepali-age"
+  },
+  {
+    "name": "Number to Words",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Rule-based English/Nepali text generation",
+    "id": "nepali-number-words"
+  },
+  {
+    "name": "Nepali Land Area Converter",
+    "status": "planned",
+    "category": "nepali",
+    "description": "Convert via canonical area using documented factors",
+    "id": "nepali-land-area"
+  }
+]

@@ -25,3 +25,13 @@ Sources: [Node releases](https://nodejs.org/en/about/previous-releases), [Vite g
 Planning files are prepared for the conditional initial local commit using the verified local identity. The final session report and Git history provide the actual commit result, avoiding a self-referential commit hash in this file.
 
 Next: wait for explicit Phase 01 authorization, then establish the application foundation/design system and review exact dependencies before installation. Do not scaffold, push or deploy during Phase 00.
+
+# Phase 01 — application foundation
+
+Completed 2026-12-09. React/TypeScript/Vite, Tailwind, Lucide and React Router are installed at pinned versions. Responsive blue/neutral catalog, text logo, nine categories, 40 planned tool records, search/category filters, tool routes, About/Privacy pages, bilingual English/Nepali interface and persistent theme/language preferences are implemented. All tools explicitly say Coming Soon; there are no upload controls or processing engines. Detail routes are lazy-loaded; typed job contracts establish future boundaries.
+
+Validation: TypeScript strict checking, production build and canonical registry/count/status test pass. npm reported zero known vulnerabilities. Initial JS gzip 89.75 kB; CSS gzip 3.03 kB; lazy detail chunk gzip 2.07 kB. Foundation budget: initial JS below 120 kB gzip, CSS below 20 kB gzip. Dependency versions/licenses recorded in DEPENDENCIES.md. Build required elevated execution due to native dependency sandbox restrictions; nonblocking use-client directive warnings remain for client-only dependencies.
+
+Limitations: browser interaction/visual, keyboard and mobile-device validation still require follow-up; no claim of accessibility certification. A lightweight Node test harness covers the registry; Vitest/Playwright are deferred until meaningful processing/browser tests are added. No offline/PWA implementation yet. Native/system fonts avoid external font requests. No remote repository, backend or deployment.
+
+Commands: npm run dev, npm run typecheck, npm test, npm run build, npm run preview. Preview binds only to 127.0.0.1:4173. Next phase is Phase 02 PDF engines, only after explicit authorization and remaining browser acceptance checks. Phase 01 implementation is complete; browser acceptance evidence remains outstanding.

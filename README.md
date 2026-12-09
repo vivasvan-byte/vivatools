@@ -9,3 +9,6 @@ No mandatory accounts, advertisements, subscriptions, branding watermarks or pai
 Read [MASTER_PLAN.md](MASTER_PLAN.md), [ROADMAP.md](ROADMAP.md), [TOOL_REGISTRY.md](TOOL_REGISTRY.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [PROGRESS.md](PROGRESS.md). Future contributors should follow [AGENTS.md](AGENTS.md).
 
 Target stack: React, TypeScript, Vite and browser-native processing, with individually reviewed dependencies. Nothing is installed yet; there are no build/run commands at this stage. MIT is proposed, pending dependency review. The intended GitHub repository and website are future targets, not published services.
+
+## Phase 01 update
+The interface foundation now runs locally. All 40 tools remain Coming Soon, with no processing functionality. Use `npm run dev` for development, `npm run build` for a checked production build, and `npm run preview` to preview it. `npm test` validates the registry. See PROGRESS.md for validation limits and DEPENDENCIES.md for the dependency review. Earlier planning-only statements above describe the Phase 00 baseline.
