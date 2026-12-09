@@ -85,84 +85,84 @@
   },
   {
     "name": "Compress Image",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Decode and re-encode with selected quality",
     "id": "image-compress"
   },
   {
     "name": "Resize Image",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Scale to explicit dimensions/aspect policy",
     "id": "image-resize"
   },
   {
     "name": "Crop Image",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Export selected pixel rectangle",
     "id": "image-crop"
   },
   {
     "name": "Rotate Image",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Transform canvas and resize bounds",
     "id": "image-rotate"
   },
   {
     "name": "JPG to PNG",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Decode JPEG and encode PNG",
     "id": "image-jpg-to-png"
   },
   {
     "name": "PNG to JPG",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Flatten alpha on chosen background, encode JPEG",
     "id": "image-png-to-jpg"
   },
   {
     "name": "Convert to WebP",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Re-encode static supported image",
     "id": "image-to-webp"
   },
   {
     "name": "Remove Image Metadata",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Decode pixels, normalize orientation, re-encode and inspect",
     "id": "image-remove-metadata"
   },
   {
     "name": "Image Watermark",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Composite user text/logo and export",
     "id": "image-watermark"
   },
   {
     "name": "Batch Image Resize",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Queue shared resize engine and package outputs",
     "id": "image-batch-resize"
   },
   {
     "name": "Batch Image Rename",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Rename exported copies without changing bytes",
     "id": "image-batch-rename"
   },
   {
     "name": "Image Comparison",
-    "status": "planned",
+    "status": "available",
     "category": "image",
     "description": "Side-by-side/slider and optional pixel difference",
     "id": "image-compare"

@@ -1,6 +1,6 @@
 # Initial tool registry
 
-The 12 PDF entries are **available** after Phase 02 fixture and browser tests; the other 28 entries remain **planned**. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
+The 12 PDF and 12 Image entries are **available** after Phase 02/03 fixture and browser tests; the remaining 16 entries are **planned**. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
 
 | Stable ID | Tool | Category | Processing approach | Candidate dependencies | Limitations / acceptance focus | Status |
 |---|---|---|---|---|---|---|
@@ -16,18 +16,18 @@ The 12 PDF entries are **available** after Phase 02 fixture and browser tests; t
 | pdf-page-numbers | PDF Page Numbers | PDF | Draw numbers with configurable start/position | pdf-lib | Page boxes, rotation and embedded font coverage | Available |
 | pdf-text-extract | PDF Text Extraction | PDF | Extract text layer into text output | PDF.js | Reading order imperfect; scanned pages require future OCR | Available |
 | pdf-compress-basic | Basic PDF Compression | PDF | Lossless object-stream reserialization; returns original if no reduction | pdf-lib | No guaranteed reduction; compare sizes; no rasterization; signatures/PDF-A not preserved | Available |
-| image-compress | Compress Image | Image | Decode and re-encode with selected quality | Canvas | Encoder support varies; lossless PNG may not shrink | Planned |
-| image-resize | Resize Image | Image | Scale to explicit dimensions/aspect policy | Canvas | Pixel/memory limits; avoid unintended distortion | Planned |
-| image-crop | Crop Image | Image | Export selected pixel rectangle | Canvas | Orientation and coordinate accuracy | Planned |
-| image-rotate | Rotate Image | Image | Transform canvas and resize bounds | Canvas | Re-encoding may be lossy; transparent corner policy | Planned |
-| image-jpg-to-png | JPG to PNG | Image | Decode JPEG and encode PNG | Canvas | No quality recovery; output may grow | Planned |
-| image-png-to-jpg | PNG to JPG | Image | Flatten alpha on chosen background, encode JPEG | Canvas | Transparency lost; explicit background and quality | Planned |
-| image-to-webp | Convert to WebP | Image | Re-encode static supported image | Canvas | Verify actual MIME; reject unsupported encoder; no animation preservation | Planned |
-| image-remove-metadata | Remove Image Metadata | Image | Decode pixels, normalize orientation, re-encode and inspect | Canvas; metadata verifier TBD | Define supported metadata classes; test EXIF/GPS removal; no blanket privacy guarantee | Planned |
-| image-watermark | Image Watermark | Image | Composite user text/logo and export | Canvas | Font availability; output quality; not copy protection | Planned |
-| image-batch-resize | Batch Image Resize | Image | Queue shared resize engine and package outputs | Canvas, JSZip | Bounded concurrency/archive size; per-file errors | Planned |
-| image-batch-rename | Batch Image Rename | Image | Rename exported copies without changing bytes | File/Blob API, JSZip | Cannot rename originals in place; collisions and unsafe names | Planned |
-| image-compare | Image Comparison | Image | Side-by-side/slider and optional pixel difference | Canvas | Normalize dimensions explicitly; visual comparison not semantic equivalence | Planned |
+| image-compress | Compress Image | Image | Decode and re-encode with selected quality | Canvas | Encoder support varies; lossless PNG may not shrink | Available |
+| image-resize | Resize Image | Image | Scale to explicit dimensions/aspect policy | Canvas | Pixel/memory limits; avoid unintended distortion | Available |
+| image-crop | Crop Image | Image | Export selected pixel rectangle | Canvas | Orientation and coordinate accuracy | Available |
+| image-rotate | Rotate Image | Image | Transform canvas and resize bounds | Canvas | Re-encoding may be lossy; transparent corner policy | Available |
+| image-jpg-to-png | JPG to PNG | Image | Decode JPEG and encode PNG | Canvas | No quality recovery; output may grow | Available |
+| image-png-to-jpg | PNG to JPG | Image | Flatten alpha on chosen background, encode JPEG | Canvas | Transparency lost; explicit background and quality | Available |
+| image-to-webp | Convert to WebP | Image | Re-encode static supported image | Canvas | Verify actual MIME; reject unsupported encoder; no animation preservation | Available |
+| image-remove-metadata | Remove Image Metadata | Image | Decode pixels, normalize orientation, re-encode and inspect | Canvas; strict PNG chunk verifier | PNG output with only IHDR/IDAT/IEND; EXIF/GPS/XMP/ICC/text chunks absent; not pixel anonymization | Available |
+| image-watermark | Image Watermark | Image | Composite centered user text and export | Canvas | Font availability; output quality; not copy protection | Available |
+| image-batch-resize | Batch Image Resize | Image | Queue shared resize engine and package outputs | Canvas, JSZip | Bounded concurrency/archive size; per-file errors | Available |
+| image-batch-rename | Batch Image Rename | Image | Rename exported copies without changing bytes | File/Blob API, JSZip | Cannot rename originals in place; collisions and unsafe names | Available |
+| image-compare | Image Comparison | Image | Side-by-side and before/after slider | Canvas | Normalize dimensions explicitly; visual comparison not semantic equivalence | Available |
 | office-invoice | Invoice Generator | Office Productivity | Validated structured template and downloadable document | pdf-lib; font assets TBD | Decimal-safe totals; user-entered taxes/currency; not jurisdictional compliance guarantee | Planned |
 | office-quotation | Quotation Generator | Office Productivity | Shared business template engine | pdf-lib; font assets TBD | Totals, dates, currency and layout; no automatic legal terms | Planned |
 | office-receipt | Receipt Generator | Office Productivity | Shared receipt template and export | pdf-lib; font assets TBD | User-provided payment details; not payment verification | Planned |
@@ -49,3 +49,6 @@ Totals: PDF 12 + Image 12 + Office Productivity 8 + Nepali Utilities 8 = 40. Sha
 
 ## Phase 02 shared limits
 PDF input is rejected if encrypted, invalid, larger than 40 MiB total, or over 200 pages. At most 20 files; outputs capped at 40 MiB. No uploads. Processing uses a cancellable worker; PDF.js render/text work supports task cancellation. Page copying may lose document-level forms/bookmarks; edits invalidate signatures. JPEG input embeds original pixels (EXIF orientation not applied). PDF text extraction is not OCR. The remaining categories stay planned.
+
+## Phase 03 shared image limits
+JPEG, PNG and static WebP only. Header checks before native decoding; explicit EXIF orientation. 40 MiB aggregate input/output, 20 files, 12 MP per image, 24 MP aggregate, 8192 px maximum side. OffscreenCanvas workers with cancellation and sequential batches. Native browser sRGB/8-bit export may alter color/profile fidelity; no HDR or animation support. PNG/WebP preserve alpha; JPEG uses selected solid background. Metadata removal exports verified critical-chunk-only PNG. Batch rename preserves bytes and metadata; numbered sanitized filenames prevent ZIP collisions. Batch resize/rename provide ZIP plus individual downloads. Unsupported browser encoders are rejected; originals remain unchanged.

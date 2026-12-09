@@ -25,3 +25,6 @@ Lazy-load heavy libraries; use workers for expensive work. Bound memory, batch c
 Proposed MIT license, pending dependency review; no license grant file yet. Future repository: vivasvan-byte/vivatools. Proposed website: tools.bickyrajak.com.np. Proposed hosting: Cloudflare Pages free tier, subject to verified limits at deployment time. None is created or configured by Phase 00.
 
 ROADMAP.md defines phase gates; ARCHITECTURE.md defines technical boundaries; PROGRESS.md records actual state. Phase 00 authorizes local Git setup, identity and planning documents only. No application scaffolding, source, dependency installs, remote repository, push, deployment, APIs, keys, databases or global Git changes.
+
+## Phase 10 — My Toolkit & Quick Access (planned only)
+Star/unstar favorite tools; a personal quick-access toolkit; recently used and most used tools; custom drag-and-drop ordering; favorites-only view; persistent browser-local preferences. No login, database or paid API. This personalization is future Phase 10 scope and is not implemented in Phase 03.

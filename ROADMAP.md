@@ -14,8 +14,11 @@ Each phase requires explicit authorization. Planned does not mean implemented. T
 | 07 File utilities | Approved future file capabilities and reusable archive/export support | Explicit approved scope; safe filenames, bounded archives and path handling; no unapproved initial-release entries |
 | 08 Local AI | Assess OCR and local assistance | Opt-in model downloads with size/license disclosure; offline test after download; browser fallback; accuracy and memory limits published; no silent remote fallback |
 | 09 Advanced conversion | Approved future document conversion | Fidelity fixture matrix, explicit unsupported cases, reproducible conversion checks; no perfect fidelity or insecure redaction claims |
-| 10 PWA and workflows | Offline shell, updates, approved composable workflows | Install/update/offline tests; consent-based persistence; clear cache deletion; cancellation and cleanup across chained operations |
+| 10 PWA, workflows and My Toolkit & Quick Access | Offline shell, updates, approved composable workflows; browser-local personalization | Install/update/offline tests; consent-based persistence; clear cache deletion; cancellation/cleanup; favorites, recents, usage counts, ordering and favorites-only view persist locally without login, database or paid API |
 | 11 QA and optimization | Initial 40 release qualification | All 40 pass functional/error/accessibility/localization/browser checks; privacy/network review; dependency and license review; documented performance budgets and limits |
 | 12 Public release and deployment | Separately authorized release | MIT decision and notices complete; current hosting limits checked; deployment/domain explicitly authorized; HTTPS, smoke checks, rollback and release notes verified |
 
 Future-only phases 04, 07, 08 and 09 may be deferred for the initial release by an explicit roadmap decision. Phases 01, 02, 03, 05, 06, 10 and 11 provide the initial-release gates before 12. No deployment is authorized now.
+
+## My Toolkit & Quick Access — Phase 10 only
+Planned: star/unstar favorite tools, personal quick-access toolkit, recently used tools, most used tools, custom drag-and-drop ordering, favorites-only view and persistent browser-local preferences. Acceptance includes keyboard-accessible ordering, reset/clear controls and storage-denied behavior; no login, database or paid API. No personalization is implemented in Phase 03.

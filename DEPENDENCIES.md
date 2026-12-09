@@ -117,3 +117,10 @@ node_modules/vite | 8.4.2 | MIT
 - npm install reported zero known vulnerabilities. Exact dependencies pinned and locked. Preserve all upstream license/copyright notices on distribution. Project MIT decision remains pending overall release review.
 
 References: https://pdf-lib.js.org/docs/api/classes/pdfdocument ; https://mozilla.github.io/pdf.js/ ; installed package LICENSE files and public/pdf-assets notices.
+
+## Phase 03 dependency review
+Only JSZip 3.10.2 was added (MIT option selected from MIT OR GPL-3.0-or-later). It supports browser workers and TypeScript and generates ZIP files locally. Native createImageBitmap, OffscreenCanvas and Blob APIs handle decoding, orientation, transforms and encoding; no image-processing dependency, external font or remote API is used. Unsupported browser capabilities produce an explicit error.
+
+JSZip is mature; upstream releases are infrequent. Only bounded archive creation is used (no archive extraction or untrusted ZIP paths). STORE mode avoids wasting CPU recompressing image formats; streamFiles reduces intermediate buffering, but final ZIP remains in memory. Aggregate limits are enforced; cancellation terminates the worker. Runtime transitive dependencies include lie/immediate, readable-stream and its shims (MIT), pako (MIT/Zlib), and setimmediate (MIT). Copyright/license texts are included in public/image-third-party-notices.txt. Exact versions are in package-lock.json. Installation audit reported zero known vulnerabilities. This is not a guarantee against undisclosed vulnerabilities.
+
+Metadata removal is a PNG-only output contract: re-encode oriented pixels, remove all ancillary chunks, then verify only IHDR/IDAT/IEND. It does not sanitize visible or steganographic pixel data. Browser sRGB output and system fonts impose documented color/text limitations.

@@ -15,3 +15,6 @@ The interface foundation now runs locally. All 40 tools remain Coming Soon, with
 
 ## Phase 02 update
 All 12 initial PDF tools now run locally in the browser. The other 28 tools remain Coming Soon. PDF inputs and outputs stay in memory; no upload or backend is used. See TOOL_REGISTRY.md for supported operations and limits. `npm run test:browser` runs Edge-based PDF fixture workflows against the local preview at port 4173. Build first with `npm run build`, then start `npm run preview` in another terminal.
+
+## Phase 03 update
+All 12 image tools are now available alongside the 12 PDF tools. Image processing stays in cancellable browser workers; batch resize/rename include ZIP downloads. JPEG, PNG and static WebP are supported within documented limits. Remaining Office/Nepali tools remain Coming Soon. My Toolkit & Quick Access is planned for Phase 10 only. Run `npm test` for registry/format checks and `npm run test:browser` for image/PDF workflows against the production preview.
