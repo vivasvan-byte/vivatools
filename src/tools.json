@@ -225,56 +225,56 @@
   },
   {
     "name": "BS to AD Date Converter",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Lookup validated BS month-length data",
     "id": "nepali-bs-to-ad"
   },
   {
     "name": "AD to BS Date Converter",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Invert shared date mapping",
     "id": "nepali-ad-to-bs"
   },
   {
     "name": "Nepali Calendar",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Shared BS/AD engine renders month grid",
     "id": "nepali-calendar"
   },
   {
     "name": "Preeti to Unicode",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Context-sensitive glyph mapping and reordering",
     "id": "nepali-preeti-to-unicode"
   },
   {
     "name": "Unicode to Preeti",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Reverse mapping with explicit warnings",
     "id": "nepali-unicode-to-preeti"
   },
   {
     "name": "Age Calculator",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Calendar-aware difference from birth date to reference date",
     "id": "nepali-age"
   },
   {
     "name": "Number to Words",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Rule-based English/Nepali text generation",
     "id": "nepali-number-words"
   },
   {
     "name": "Nepali Land Area Converter",
-    "status": "planned",
+    "status": "available",
     "category": "nepali",
     "description": "Convert via canonical area using documented factors",
     "id": "nepali-land-area"
@@ -284,6 +284,6 @@
     "name": "Nepal VAT Calculator",
     "category": "nepali",
     "description": "Planned VAT-inclusive and exclusive calculations with configurable 13% preset and NPR totals.",
-    "status": "planned"
+    "status": "available"
   }
 ]
