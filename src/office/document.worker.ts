@@ -1,0 +1,2 @@
+import {makeDocument} from './documents';
+self.onmessage=async({data})=>{try{const response=await Promise.all(['/office-fonts/NotoSans-Regular.ttf','/office-fonts/NotoSansDevanagari-Regular.ttf'].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error('font');return new Uint8Array(await r.arrayBuffer())}));const bytes=await makeDocument(data,{latin:response[0],nepali:response[1]});self.postMessage({bytes}, {transfer:[bytes.buffer]});}catch(e){self.postMessage({error:e instanceof Error?e.message:'document'});}};

@@ -10,7 +10,7 @@ Nine categories: PDF Tools, Image Tools, Word Tools, Excel Tools, PowerPoint Too
 
 Long-term target: approximately 160 entries across these categories, implemented through shared engines rather than duplicate processing code. This is a direction, not a release promise.
 
-Initial release: exactly 40 functional tools: 12 PDF, 12 Image, 8 Office Productivity and 8 Nepali Utilities. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
+Initial release: exactly 41 functional tools: 12 PDF, 12 Image, 8 Office Productivity and 9 Nepali Utilities. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
 
 Future flagships: Document Scanner, Passport Photo Maker, Business Document Studio, Bulk Certificate Generator, Bulk ID Card Generator, Local OCR, Local AI Document Assistance, Reusable Multi-tool Workflows.
 
@@ -28,3 +28,6 @@ ROADMAP.md defines phase gates; ARCHITECTURE.md defines technical boundaries; PR
 
 ## Phase 10 — My Toolkit & Quick Access (planned only)
 Star/unstar favorite tools; a personal quick-access toolkit; recently used and most used tools; custom drag-and-drop ordering; favorites-only view; persistent browser-local preferences. No login, database or paid API. This personalization is future Phase 10 scope and is not implemented in Phase 03.
+
+## Planned Nepal VAT Calculator — Phase 06
+Add a standalone Nepal VAT Calculator to Nepali Utilities (stable ID nepali-vat). Default VAT preset 13%, configurable rate, VAT-inclusive/exclusive modes, net/VAT/total amounts, NPR formatting and English/Nepali UI. This increases the initial release target to 41. It remains planned; the Office milestone only uses configurable VAT within business documents and does not implement this standalone tool.

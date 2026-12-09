@@ -169,56 +169,56 @@
   },
   {
     "name": "Invoice Generator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Validated structured template and downloadable document",
     "id": "office-invoice"
   },
   {
     "name": "Quotation Generator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Shared business template engine",
     "id": "office-quotation"
   },
   {
     "name": "Receipt Generator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Shared receipt template and export",
     "id": "office-receipt"
   },
   {
     "name": "CV Builder",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Structured sections and paginated PDF",
     "id": "office-cv"
   },
   {
     "name": "Certificate Generator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Layout text and optional artwork in template",
     "id": "office-certificate"
   },
   {
     "name": "QR Code Generator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Encode supplied text locally, export image",
     "id": "office-qr"
   },
   {
     "name": "Word Counter",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Unicode-aware text segmentation",
     "id": "office-word-count"
   },
   {
     "name": "Percentage Calculator",
-    "status": "planned",
+    "status": "available",
     "category": "office",
     "description": "Pure numeric calculations",
     "id": "office-percentage"
@@ -278,5 +278,12 @@
     "category": "nepali",
     "description": "Convert via canonical area using documented factors",
     "id": "nepali-land-area"
+  },
+  {
+    "id": "nepali-vat",
+    "name": "Nepal VAT Calculator",
+    "category": "nepali",
+    "description": "Planned VAT-inclusive and exclusive calculations with configurable 13% preset and NPR totals.",
+    "status": "planned"
   }
 ]

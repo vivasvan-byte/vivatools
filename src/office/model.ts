@@ -1,0 +1,2 @@
+export type Section={id:string;title:string;body:string};
+export type DocumentData={kind:string;ne:boolean;business:string;customer:string;number:string;date:string;currency:string;vat:string;tax:string;items:import('./calculations').Item[];notes:string;terms:string;signatory:string;paymentMethod:string;reference:string;amount:string;description:string;name:string;contact:string;sections:Section[];title:string;organization:string;template:string;landscape:boolean;logo?:Uint8Array;signature?:Uint8Array;photo?:Uint8Array};

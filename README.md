@@ -2,7 +2,7 @@
 
 VivaTools is a planned free, open-source, privacy-first office productivity web application with English and Nepali support. It is **under development: planning only; no runnable application or functional tools exist yet**.
 
-The initial release targets 40 tools: 12 PDF, 12 image, 8 office productivity and 8 Nepali utilities. The long-term vision spans nine categories and approximately 160 tools powered by shared engines.
+The initial release targets 41 tools: 12 PDF, 12 image, 8 office productivity and 9 Nepali utilities. The long-term vision spans nine categories and approximately 160 tools powered by shared engines.
 
 No mandatory accounts, advertisements, subscriptions, branding watermarks or paid APIs. Browser-local processing is the default; files must never upload silently. Offline/PWA support is planned where feasible.
 
@@ -18,3 +18,6 @@ All 12 initial PDF tools now run locally in the browser. The other 28 tools rema
 
 ## Phase 03 update
 All 12 image tools are now available alongside the 12 PDF tools. Image processing stays in cancellable browser workers; batch resize/rename include ZIP downloads. JPEG, PNG and static WebP are supported within documented limits. Remaining Office/Nepali tools remain Coming Soon. My Toolkit & Quick Access is planned for Phase 10 only. Run `npm test` for registry/format checks and `npm run test:browser` for image/PDF workflows against the production preview.
+
+## Office Productivity milestone
+Eight office tools now support local business PDFs, CVs, certificates, QR codes, Unicode counting and percentage calculations. Document previews render the actual PDFs with embedded Noto fonts and tested Devanagari shaping. Personal form content is held in memory only. The initial release target is 41 tools; the new standalone Nepal VAT Calculator remains planned. Phase 10 My Toolkit & Quick Access remains future work. See PROGRESS.md for tests and supported limits.
