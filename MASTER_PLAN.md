@@ -1,0 +1,27 @@
+# VivaTools master plan
+
+## Vision and principles
+Build a professional, free, open-source, privacy-first office productivity web application: a practical alternative to multiple document and image utility websites. Free use, no mandatory registration, advertisements, subscription, watermarks, or paid APIs. User-requested watermark tools remain supported; VivaTools adds no branding watermark.
+
+Process files locally wherever feasible. Never upload user files silently; any future remote processing requires explicit informed consent. No mandatory backend. Preserve original files. Provide English and Nepali, light and dark themes, responsive desktop/mobile layouts, accessible consistent UI, PWA support and offline operation where feasible. Ship only functional tools. Exclude audio, video and developer utility categories.
+
+## Scope
+Nine categories: PDF Tools, Image Tools, Word Tools, Excel Tools, PowerPoint Tools, Office Productivity Tools, AI Productivity Tools, File Utilities, Nepali Utilities.
+
+Long-term target: approximately 160 entries across these categories, implemented through shared engines rather than duplicate processing code. This is a direction, not a release promise.
+
+Initial release: exactly 40 functional tools: 12 PDF, 12 Image, 8 Office Productivity and 8 Nepali Utilities. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
+
+Future flagships: Document Scanner, Passport Photo Maker, Business Document Studio, Bulk Certificate Generator, Bulk ID Card Generator, Local OCR, Local AI Document Assistance, Reusable Multi-tool Workflows.
+
+## Technology and constraints
+Target React, TypeScript, Vite, Tailwind CSS, Lucide React, React Router, Web Workers, IndexedDB, Service Worker, Vitest and Playwright. No dependencies are installed in Phase 00.
+
+Candidates: PDF.js, pdf-lib, Canvas API, OpenCV.js, SheetJS Community Edition, docx.js, PptxGenJS, Tesseract.js, ONNX Runtime Web, Transformers.js, JSZip and Web Crypto API. Candidates are not approved dependencies. Review exact version, license, transitive dependencies, browser suitability, maintenance, security, bundle size and distribution obligations before introduction. Review model weights, fonts and datasets separately. Native browser APIs are capabilities, not packages.
+
+Lazy-load heavy libraries; use workers for expensive work. Bound memory, batch concurrency and input limits. Report actual progress, or honest indeterminate states. Handle invalid, large, encrypted and unsupported files. Release workers, buffers and object URLs. Do not promise perfect Office conversion fidelity or implement cosmetic/insecure PDF redaction. Document browser limitations and assess optional desktop processing separately. Validate Nepali calendar and conversion accuracy using vetted data and reference fixtures.
+
+## Distribution and delivery
+Proposed MIT license, pending dependency review; no license grant file yet. Future repository: vivasvan-byte/vivatools. Proposed website: tools.bickyrajak.com.np. Proposed hosting: Cloudflare Pages free tier, subject to verified limits at deployment time. None is created or configured by Phase 00.
+
+ROADMAP.md defines phase gates; ARCHITECTURE.md defines technical boundaries; PROGRESS.md records actual state. Phase 00 authorizes local Git setup, identity and planning documents only. No application scaffolding, source, dependency installs, remote repository, push, deployment, APIs, keys, databases or global Git changes.

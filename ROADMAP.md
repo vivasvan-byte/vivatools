@@ -1,0 +1,21 @@
+# Roadmap and acceptance gates
+
+Each phase requires explicit authorization. Planned does not mean implemented. The initial release remains the 40 registry entries; future phases may establish capabilities without expanding that release.
+
+| Phase | Boundary | Acceptance criteria |
+|---|---|---|
+| 00 Planning and initialization | Local Git, identity, eight planning files only | main initialized; verified local identity or recorded blocker; consistent 40-tool registry; Node compatibility/LTS recorded; initial commit only with verified identity |
+| 01 Foundation and design system | App shell, routes, localization, themes, design primitives, test harness, engine contracts | Accessible keyboard navigation; English/Nepali and light/dark layouts on mobile/desktop; lazy route loading; meaningful smoke tests; dependency review recorded; no fake working tools |
+| 02 PDF | Twelve initial PDF tools | Fixture-based output/content/order checks; encryption and malformed-input errors; bounded batches; honest compression results and cleanup |
+| 03 Image | Twelve initial image tools | Pixel dimensions, orientation, format, alpha and metadata checks; batch isolation; memory/cancellation checks across supported browsers |
+| 04 Word, Excel, PowerPoint | Evaluate and build approved shared office capabilities | Exact formats and fidelity limits documented; generated files reopen in target readers; dependency licenses reviewed; no expansion of initial 40 without approval |
+| 05 Office productivity | Eight initial office tools | Correct arithmetic and totals; usable exports; validated QR outputs; Unicode text and accessible form coverage |
+| 06 Nepali utilities | Eight initial Nepali tools | Vetted, licensed calendar/mapping data; round-trip and boundary fixtures within explicit range; Nepal timezone handling; documented lossy cases |
+| 07 File utilities | Approved future file capabilities and reusable archive/export support | Explicit approved scope; safe filenames, bounded archives and path handling; no unapproved initial-release entries |
+| 08 Local AI | Assess OCR and local assistance | Opt-in model downloads with size/license disclosure; offline test after download; browser fallback; accuracy and memory limits published; no silent remote fallback |
+| 09 Advanced conversion | Approved future document conversion | Fidelity fixture matrix, explicit unsupported cases, reproducible conversion checks; no perfect fidelity or insecure redaction claims |
+| 10 PWA and workflows | Offline shell, updates, approved composable workflows | Install/update/offline tests; consent-based persistence; clear cache deletion; cancellation and cleanup across chained operations |
+| 11 QA and optimization | Initial 40 release qualification | All 40 pass functional/error/accessibility/localization/browser checks; privacy/network review; dependency and license review; documented performance budgets and limits |
+| 12 Public release and deployment | Separately authorized release | MIT decision and notices complete; current hosting limits checked; deployment/domain explicitly authorized; HTTPS, smoke checks, rollback and release notes verified |
+
+Future-only phases 04, 07, 08 and 09 may be deferred for the initial release by an explicit roadmap decision. Phases 01, 02, 03, 05, 06, 10 and 11 provide the initial-release gates before 12. No deployment is authorized now.
