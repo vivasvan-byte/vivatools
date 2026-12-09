@@ -108,3 +108,12 @@ node_modules/tapable | 2.3.6 | MIT
 node_modules/tinyglobby | 0.2.17 | MIT
 node_modules/typescript | 7.0.2 | Apache-2.0
 node_modules/vite | 8.4.2 | MIT
+
+## Phase 02 dependency and asset review
+- pdf-lib 1.17.1: MIT; mature browser/worker PDF editing library, not a renderer/OCR or full PDF fidelity engine. Upstream release cadence is slow, so malformed-input handling and fixtures are required. Transitive @pdf-lib/standard-fonts and @pdf-lib/upng are MIT; pako and tslib are permissive (see lockfile). No remote runtime required.
+- pdfjs-dist 6.5.438: Apache-2.0; maintained Mozilla PDF rendering/text engine. Node requirement >=22.13 or >=24 is met by Node 26. Worker and CMaps/WASM assets are served locally, loaded only with PDF routes. Optional native canvas is a Node dependency and not in browser runtime.
+- @playwright/test 1.65.2: Apache-2.0, development-only; uses installed Microsoft Edge for browser tests. No browser download required.
+- Local assets in public/pdf-assets preserve upstream licenses. Adobe CMaps and Foxit fonts use BSD-style notices; OpenJPEG/JBIG2/qcms use permissive notices; QuickJS uses MIT. Liberation Sans binaries are deliberately excluded because their bundled license is GPL-2.0 with font exception; system sans-serif fallback may vary by device. LICENSE_LIBERATION is retained as provenance, not a claim that the font ships. No model or remote font added.
+- npm install reported zero known vulnerabilities. Exact dependencies pinned and locked. Preserve all upstream license/copyright notices on distribution. Project MIT decision remains pending overall release review.
+
+References: https://pdf-lib.js.org/docs/api/classes/pdfdocument ; https://mozilla.github.io/pdf.js/ ; installed package LICENSE files and public/pdf-assets notices.

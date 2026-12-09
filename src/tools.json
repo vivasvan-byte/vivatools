@@ -1,84 +1,84 @@
 [
   {
     "name": "Merge PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Copy selected pages into new document",
     "id": "pdf-merge"
   },
   {
     "name": "Split PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Create files from validated page ranges",
     "id": "pdf-split"
   },
   {
     "name": "Rotate PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Apply page rotation metadata",
     "id": "pdf-rotate"
   },
   {
     "name": "Organize PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Thumbnail preview and ordered page copy",
     "id": "pdf-organize"
   },
   {
     "name": "Delete PDF Pages",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Copy remaining pages",
     "id": "pdf-delete-pages"
   },
   {
     "name": "Extract PDF Pages",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Copy chosen pages into one output",
     "id": "pdf-extract-pages"
   },
   {
     "name": "JPG to PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Embed images on sized pages",
     "id": "pdf-jpg-to-pdf"
   },
   {
     "name": "PDF to JPG",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Render pages then encode JPEG",
     "id": "pdf-to-jpg"
   },
   {
     "name": "PDF Watermark",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Add user-chosen text/image overlay",
     "id": "pdf-watermark"
   },
   {
     "name": "PDF Page Numbers",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Draw numbers with configurable start/position",
     "id": "pdf-page-numbers"
   },
   {
     "name": "PDF Text Extraction",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Extract text layer into text output",
     "id": "pdf-text-extract"
   },
   {
     "name": "Basic PDF Compression",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "description": "Best-effort structural reserialization; optional explicitly lossy raster path",
     "id": "pdf-compress-basic"

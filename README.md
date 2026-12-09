@@ -12,3 +12,6 @@ Target stack: React, TypeScript, Vite and browser-native processing, with indivi
 
 ## Phase 01 update
 The interface foundation now runs locally. All 40 tools remain Coming Soon, with no processing functionality. Use `npm run dev` for development, `npm run build` for a checked production build, and `npm run preview` to preview it. `npm test` validates the registry. See PROGRESS.md for validation limits and DEPENDENCIES.md for the dependency review. Earlier planning-only statements above describe the Phase 00 baseline.
+
+## Phase 02 update
+All 12 initial PDF tools now run locally in the browser. The other 28 tools remain Coming Soon. PDF inputs and outputs stay in memory; no upload or backend is used. See TOOL_REGISTRY.md for supported operations and limits. `npm run test:browser` runs Edge-based PDF fixture workflows against the local preview at port 4173. Build first with `npm run build`, then start `npm run preview` in another terminal.

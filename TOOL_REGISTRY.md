@@ -1,21 +1,21 @@
 # Initial tool registry
 
-All 40 entries are **planned**, not functional. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
+The 12 PDF entries are **available** after Phase 02 fixture and browser tests; the other 28 entries remain **planned**. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
 
 | Stable ID | Tool | Category | Processing approach | Candidate dependencies | Limitations / acceptance focus | Status |
 |---|---|---|---|---|---|---|
-| pdf-merge | Merge PDF | PDF | Copy selected pages into new document | pdf-lib | Memory/page limits; encrypted files unsupported initially; signatures invalidated | Planned |
-| pdf-split | Split PDF | PDF | Create files from validated page ranges | pdf-lib, JSZip | Range validation; bounded output archive size | Planned |
-| pdf-rotate | Rotate PDF | PDF | Apply page rotation metadata | pdf-lib | Right-angle rotations; preserve page content | Planned |
-| pdf-organize | Organize PDF | PDF | Thumbnail preview and ordered page copy | PDF.js, pdf-lib | Preview memory; preserve exact chosen order | Planned |
-| pdf-delete-pages | Delete PDF Pages | PDF | Copy remaining pages | pdf-lib | Reject empty result and invalid selections | Planned |
-| pdf-extract-pages | Extract PDF Pages | PDF | Copy chosen pages into one output | pdf-lib | Explicit order and duplicate-page semantics | Planned |
-| pdf-jpg-to-pdf | JPG to PDF | PDF | Embed images on sized pages | pdf-lib, Canvas | Orientation, page sizing and large image limits | Planned |
-| pdf-to-jpg | PDF to JPG | PDF | Render pages then encode JPEG | PDF.js, Canvas, JSZip | Raster output; DPI/quality/memory limits; white background | Planned |
-| pdf-watermark | PDF Watermark | PDF | Add user-chosen text/image overlay | pdf-lib | Font coverage and placement; not copy protection | Planned |
-| pdf-page-numbers | PDF Page Numbers | PDF | Draw numbers with configurable start/position | pdf-lib | Page boxes, rotation and embedded font coverage | Planned |
-| pdf-text-extract | PDF Text Extraction | PDF | Extract text layer into text output | PDF.js | Reading order imperfect; scanned pages require future OCR | Planned |
-| pdf-compress-basic | Basic PDF Compression | PDF | Best-effort structural reserialization; optional explicitly lossy raster path | pdf-lib; PDF.js, Canvas for lossy path | No guaranteed reduction; compare sizes; disclose text/vector/signature loss in lossy mode | Planned |
+| pdf-merge | Merge PDF | PDF | Copy selected pages into new document | pdf-lib | Memory/page limits; encrypted files unsupported initially; signatures invalidated | Available |
+| pdf-split | Split PDF | PDF | Create files from validated page ranges | pdf-lib | One PDF per selected page; individual downloads | Available |
+| pdf-rotate | Rotate PDF | PDF | Apply page rotation metadata | pdf-lib | Right-angle rotations; preserve page content | Available |
+| pdf-organize | Organize PDF | PDF | Thumbnail preview and ordered page copy | PDF.js, pdf-lib | One-page preview; selected order; preserve exact chosen order | Available |
+| pdf-delete-pages | Delete PDF Pages | PDF | Copy remaining pages | pdf-lib | Reject empty result and invalid selections | Available |
+| pdf-extract-pages | Extract PDF Pages | PDF | Copy chosen pages into one output | pdf-lib | Explicit order and duplicate-page semantics | Available |
+| pdf-jpg-to-pdf | JPG to PDF | PDF | Embed images on sized pages | pdf-lib, Canvas | Orientation, page sizing and large image limits | Available |
+| pdf-to-jpg | PDF to JPG | PDF | Render pages then encode JPEG | PDF.js, Canvas | 144 DPI JPEG; white background; individual downloads; 16 MP per page | Available |
+| pdf-watermark | PDF Watermark | PDF | Add user-chosen ASCII text overlay | pdf-lib | ASCII text only (1–100 characters); centered; not copy protection | Available |
+| pdf-page-numbers | PDF Page Numbers | PDF | Draw numbers with configurable start/position | pdf-lib | Page boxes, rotation and embedded font coverage | Available |
+| pdf-text-extract | PDF Text Extraction | PDF | Extract text layer into text output | PDF.js | Reading order imperfect; scanned pages require future OCR | Available |
+| pdf-compress-basic | Basic PDF Compression | PDF | Lossless object-stream reserialization; returns original if no reduction | pdf-lib | No guaranteed reduction; compare sizes; no rasterization; signatures/PDF-A not preserved | Available |
 | image-compress | Compress Image | Image | Decode and re-encode with selected quality | Canvas | Encoder support varies; lossless PNG may not shrink | Planned |
 | image-resize | Resize Image | Image | Scale to explicit dimensions/aspect policy | Canvas | Pixel/memory limits; avoid unintended distortion | Planned |
 | image-crop | Crop Image | Image | Export selected pixel rectangle | Canvas | Orientation and coordinate accuracy | Planned |
@@ -46,3 +46,6 @@ All 40 entries are **planned**, not functional. IDs are permanent. Dependencies 
 | nepali-land-area | Nepali Land Area Converter | Nepali Utilities | Convert via canonical area using documented factors | Pure TypeScript; vetted unit references | Separate ropani/aana/paisa/daam and bigha/kattha/dhur; rounding and regional conventions | Planned |
 
 Totals: PDF 12 + Image 12 + Office Productivity 8 + Nepali Utilities 8 = 40. Shared engines reduce implementation duplication without merging tool IDs. Future tools receive new IDs only after scope approval.
+
+## Phase 02 shared limits
+PDF input is rejected if encrypted, invalid, larger than 40 MiB total, or over 200 pages. At most 20 files; outputs capped at 40 MiB. No uploads. Processing uses a cancellable worker; PDF.js render/text work supports task cancellation. Page copying may lose document-level forms/bookmarks; edits invalidate signatures. JPEG input embeds original pixels (EXIF orientation not applied). PDF text extraction is not OCR. The remaining categories stay planned.
