@@ -1,6 +1,6 @@
 # Offline app and local toolkit
 
-Implemented 2026-12-10 without new dependencies or processing tools. The catalog remains 57 tools. App icons are original geometric VT artwork, with no external font or image license requirement.
+Implemented 2026-12-10 without new dependencies or processing tools. The catalog remains 57 tools. App icons use the original geometric VivaTools V mark, with no external font or image license requirement.
 
 ## Local preferences and privacy
 
@@ -10,7 +10,7 @@ Documents, images, passwords, text inputs and generated outputs remain ephemeral
 
 ## Offline contract
 
-The production build creates `dist/sw.js` from a fixed inventory of shipped files. Current bundle: 238 assets, approximately 11.3 MiB uncompressed (network transfer can be smaller with compression). It includes application chunks, workers, QPDF WASM, PDF.js resources and Office fonts. No AI model is downloaded. First complete setup requires connectivity and sufficient browser storage. The footer reports preparing, ready or incomplete status; online/offline reflects the browser connection signal, not a guaranteed internet test. Storage can be evicted by the browser; focus/status checks detect missing assets and Retry restores them without reloading active work.
+The production build creates `dist/sw.js` from a fixed inventory of shipped files. Current bundle after UI polish: 239 assets, approximately 11.3 MiB uncompressed (network transfer can be smaller with compression). It includes application chunks, workers, QPDF WASM, PDF.js resources and Office fonts. No AI model is downloaded. First complete setup requires connectivity and sufficient browser storage. The footer reports preparing, ready or incomplete status; online/offline reflects the browser connection signal, not a guaranteed internet test. Storage can be evicted by the browser; focus/status checks detect missing assets and Retry restores them without reloading active work.
 
 Installation downloads at most four assets concurrently and verifies SHA-256 hashes. Any installation failure rejects the new worker and removes its partial cache. Recovery fetches only the same static allowlist, with integrity verification. The worker caches only exact same-origin GET asset paths without query strings. Navigation returns the cached shell but never adds navigation URLs to the cache. It does not cache POST, arbitrary URLs, external requests, blob URLs or uploaded user files.
 

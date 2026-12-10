@@ -2,7 +2,7 @@
 
 Revised 2026-12-10. MASTER_PLAN.md defines scope; TOOL_REGISTRY.md defines stable IDs. Preserve all 57 verified tools (20 PDF, 20 Image, 8 Office, 9 Nepali). No numerical expansion goal. Roadmap entries do not authorize future implementation, remotes, pushing or deployment.
 
-## Current release-preparation milestone — Phase 10
+## Completed platform foundation — Phase 10
 
 My Toolkit: favorite stars, dedicated page, drag and keyboard/touch ordering, homepage Quick Access, recent/most visited tools, favorites-only filtering, browser-local persistence and clear usage history. Counts represent tool-page visits, never inferred successful processing. Sensitive input data is not retained. Only available tools and nonempty categories appear publicly.
 
@@ -12,7 +12,7 @@ Offline PWA: manifest and original app icons; installable on supporting browsers
 
 | Order | Priority | Acceptance gate |
 |---|---|---|
-| 1 | Final UI polish and optimization — Phase 11 | Bilingual accessibility, responsive themes, dependency/license review, real browser/device coverage, memory/performance budgets, final regression and release notes; preserve all working tools |
+| 1 | Release QA | Phase 11 UI polish is complete locally; remaining gates are physical-device/browser certification, final project-license decision, release notes and production-specific performance/hosting checks |
 | 2 | GitHub and production deployment — Phase 12 | Explicit authorization for repository/remote/push and hosting; finalized project license and notices; verified hosting limits; HTTPS, root SPA routing, service-worker cache headers, atomic asset deployment, production smoke tests and rollback |
 
 ## Deferred to future updates
@@ -21,6 +21,6 @@ Document Scanner, local OCR and AI (including arbitrary-scene background segment
 
 ## History and validation
 
-Completed history: Phase 00 planning, 01 foundation, 02 PDF, 03 Image, 05 Office, 06 Nepali, Essentials A PDF and B Image. Phase 04 standalone Office formats remains deferred. Phase 10 now implements My Toolkit & Quick Access and offline PWA. Retain historical numbering.
+Completed history: Phase 00 planning, 01 foundation, 02 PDF, 03 Image, 05 Office, 06 Nepali, Essentials A PDF and B Image. Phase 04 standalone Office formats remains deferred. Phase 10 implements My Toolkit & Quick Access and offline PWA. Phase 11 UI polish adds the compact v1.0 interface, branding and responsive bilingual themes without new tools or engine changes. Retain historical numbering.
 
 Use focused behavioral tests followed by one combined regression, strict TypeScript and production build. Verify actual outputs and failure behavior. Record limitations honestly and create a local checkpoint. Stop after the authorized milestone; publication remains unauthorized.
