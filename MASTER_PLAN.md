@@ -12,7 +12,7 @@ Prioritize essential, practical tools over tool count. No numerical expansion ta
 
 Preserved baseline: 41 functional tools (12 PDF, 12 Image, 8 Office Productivity, 9 Nepali Utilities). Authorized essentials expansion: Milestone A adds eight PDF tools; Milestone B targets eight image tools, with honest deferral of unreliable implementations. TOOL_REGISTRY.md is the canonical named inventory. Other categories are future expansion and must not appear as working tools until validated.
 
-Early v1.0 priorities, in order: Document Scanner and local OCR; My Toolkit/Favorites/Quick Access (Phase 10); offline PWA; final UI polish and optimization; then separately authorized GitHub and production deployment. None of these priorities is implemented in the current essentials milestone. Defer all other nonessential plans, including standalone Word/Excel/PowerPoint, business-document expansion, bulk certificates/ID cards, general local-AI assistance, advanced converters and workflow automation. Passport Photo Maker belongs to the completed essentials work, not future expansion.
+Early v1.0 priorities: complete My Toolkit/Favorites/Quick Access and offline PWA in the authorized Phase 10 milestone, then final UI polish/optimization and separately authorized GitHub/production deployment. Defer Document Scanner, OCR, AI and all nonessential planned tools to future updates. No new processing tools in this milestone; preserve all 57 verified tools. Standalone Word/Excel/PowerPoint, extra generators, advanced converters and workflow automation remain deferred.
 
 ## Technology and constraints
 Target React, TypeScript, Vite, Tailwind CSS, Lucide React, React Router, Web Workers, IndexedDB, Service Worker, Vitest and Playwright. No dependencies are installed in Phase 00.
@@ -26,11 +26,11 @@ Proposed MIT license, pending dependency review; no license grant file yet. Futu
 
 ROADMAP.md defines phase gates; ARCHITECTURE.md defines technical boundaries; PROGRESS.md records actual state. Phase 00 authorizes local Git setup, identity and planning documents only. No application scaffolding, source, dependency installs, remote repository, push, deployment, APIs, keys, databases or global Git changes.
 
-## Phase 10 — My Toolkit & Quick Access (planned only)
-Star/unstar favorite tools; a personal quick-access toolkit; recently used and most used tools; custom drag-and-drop ordering; favorites-only view; persistent browser-local preferences. No login, database or paid API. This personalization is future Phase 10 scope and is not implemented in Phase 03.
+## Phase 10 — My Toolkit & Quick Access and offline PWA
+Star/unstar favorite tools; a personal quick-access toolkit; recently used and most used tools; custom drag-and-drop ordering; favorites-only view; persistent browser-local preferences. No login, database or paid API. Implemented in the separately authorized release-preparation milestone. Usage means tool-page visits, not successful processing; store only tool IDs, counts and timestamps. Clear history preserves favorites. Offline installation caches only versioned shipped assets, with integrity verification, recovery and updates that wait for all tabs to close. No input documents are cached.
 
 ## Nepal VAT Calculator — Phase 06
 Add a standalone Nepal VAT Calculator to Nepali Utilities (stable ID nepali-vat). Default VAT preset 13%, configurable rate, VAT-inclusive/exclusive modes, net/VAT/total amounts, NPR formatting and English/Nepali UI. This increases the initial release target to 41. Completed in the separately authorized Nepali Utilities milestone. The Office milestone originally used VAT only within business documents. See NEPALI_DATA.md for arithmetic and applicability limits.
 
 ## Early v1.0 release boundary — revised 2026-12-10
-Current working catalog: 57 unique tools (20 PDF, 20 Image, 8 Office, 9 Nepali), preserving the original 41. Bidirectional Base64 is one tool. Prioritize stabilization and the five ordered priorities above; no numerical expansion goal. Current authorization ends after image milestone validation and local commit. Roadmap entries are not permission to implement future work, create GitHub remotes or deploy.
+Current working catalog: 57 unique tools (20 PDF, 20 Image, 8 Office, 9 Nepali), preserving the original 41. Bidirectional Base64 is one tool. Prioritize stabilization and the release gates above; no numerical expansion goal. Current authorization ends after Phase 10 toolkit/PWA validation, documentation, local commit and preview restart. Roadmap entries are not permission to implement future work, create GitHub remotes or deploy.

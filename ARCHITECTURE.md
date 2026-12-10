@@ -1,6 +1,6 @@
 # Browser-first architecture
 
-This is a design, not implemented source structure.
+Architectural contracts; implemented Phase 10 platform services are recorded below.
 
 ## Boundaries
 - Application shell: React + TypeScript, Vite, React Router, localized navigation, theme and accessibility primitives. Tailwind and Lucide are candidates for presentation.
@@ -28,3 +28,8 @@ Document exports prioritize predictable templates, with no fidelity promise for 
 For every package record exact version/source, SPDX license, transitive obligations, maintenance/security, browser/worker support, offline assets, bundle/memory costs and alternatives before adoption. PDF.js/pdf-lib, Canvas, JSZip and doc-template libraries are provisional; no license approval is implied. QR and Nepali data/mapping providers remain undecided. AI model weights and training/data notices need separate review.
 
 Vitest covers pure engines and fixtures; Playwright covers actual browser operations, downloads, offline behavior, keyboard use, localization, errors and cancellation. Use synthetic/public licensed fixtures without private user documents. Set measured performance budgets in Phase 01 and validate on desktop and constrained mobile browsers. Capability fallback must be explicit, never silently upload. React/TypeScript/Vite versions and package engine ranges will be pinned and checked in Phase 01.
+
+## Implemented Phase 10 platform services
+`src/toolkit.tsx` owns versioned local preferences (known available IDs, ordered favorites, visit counts/timestamps), bounds/sanitizes stored values and synchronizes browser tabs. Storage failure falls back to memory with an indicator; clearing usage preserves favorites. No input content or filenames persist.
+
+`node scripts/build-pwa.mjs` runs after Vite and hashes all shipped dist assets plus the service-worker template. The worker installs with four concurrent downloads, verifies SHA-256 bytes, and caches only allowlisted same-origin static GET assets without queries. Navigation serves the cached app shell without caching requested URLs. POST, blob, external and arbitrary requests are not cached. Natural waiting activation avoids interrupting jobs; activation deletes only obsolete VivaTools cache versions. Status checks detect missing assets; explicit retry restores them without page reload. No new runtime/build dependencies. See OFFLINE.md.
