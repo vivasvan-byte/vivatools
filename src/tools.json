@@ -341,5 +341,61 @@
     "category": "pdf",
     "description": "PDF Contact Sheet Generator",
     "status": "available"
+  },
+  {
+    "id": "image-passport",
+    "name": "Passport Size Photo Maker",
+    "category": "image",
+    "description": "Passport Size Photo Maker",
+    "status": "available"
+  },
+  {
+    "id": "image-base64",
+    "name": "Image to Base64 and Base64 to Image",
+    "category": "image",
+    "description": "Image to Base64 and Base64 to Image",
+    "status": "available"
+  },
+  {
+    "id": "image-dpi",
+    "name": "Image DPI Settings",
+    "category": "image",
+    "description": "Image DPI Settings",
+    "status": "available"
+  },
+  {
+    "id": "image-color-picker",
+    "name": "Image Color Picker",
+    "category": "image",
+    "description": "Image Color Picker",
+    "status": "available"
+  },
+  {
+    "id": "image-background-remove",
+    "name": "Image Background Removal",
+    "category": "image",
+    "description": "Image Background Removal",
+    "status": "available"
+  },
+  {
+    "id": "image-adjust",
+    "name": "Image Color and Brightness Adjustment",
+    "category": "image",
+    "description": "Image Color and Brightness Adjustment",
+    "status": "available"
+  },
+  {
+    "id": "image-flip",
+    "name": "Image Flip and Mirror",
+    "category": "image",
+    "description": "Image Flip and Mirror",
+    "status": "available"
+  },
+  {
+    "id": "image-collage",
+    "name": "Image Collage Maker",
+    "category": "image",
+    "description": "Image Collage Maker",
+    "status": "available"
   }
 ]

@@ -1,6 +1,6 @@
 # Initial tool registry
 
-All 49 entries (20 PDF, 12 Image, 8 Office and 9 Nepali) are **available** after fixture and browser tests. Nepali data sources, supported ranges and conversion limits are documented in NEPALI_DATA.md. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
+All 57 entries (20 PDF, 20 Image, 8 Office and 9 Nepali) are **available** after fixture and browser tests. Nepali data sources, supported ranges and conversion limits are documented in NEPALI_DATA.md. IDs are permanent. Dependencies below are candidates requiring version/license/browser review before installation. Native APIs require capability checks. Every tool preserves originals and must handle invalid inputs, cancellation and resource cleanup where applicable. Categories outside these four have no initial-release entries.
 
 | Stable ID | Tool | Category | Processing approach | Candidate dependencies | Limitations / acceptance focus | Status |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,16 @@ All 49 entries (20 PDF, 12 Image, 8 Office and 9 Nepali) are **available** after
 | pdf-grayscale | PDF Grayscale Converter | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
 | pdf-contact-sheet | PDF Contact Sheet Generator | PDF | Browser-local shared PDF engines | QPDF 12.2.0 / pdf-lib / PDF.js / Canvas | See ESSENTIAL_TOOLS.md; 20 MiB, 50 pages; explicit raster/metadata/password limits | Available |
 
-Totals: PDF 20 + Image 12 + Office Productivity 8 + Nepali Utilities 9 = 49. Shared engines reduce implementation duplication without merging tool IDs. Future tools receive new IDs only after scope approval.
+| image-passport | Passport Size Photo Maker | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-base64 | Image to Base64 and Base64 to Image | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-dpi | Image DPI Settings | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-color-picker | Image Color Picker | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-background-remove | Image Background Removal | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-adjust | Image Color and Brightness Adjustment | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-flip | Image Flip and Mirror | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+| image-collage | Image Collage Maker | Image | Local Canvas/worker; existing image decoder | Native APIs; existing pdf-lib for photo sheets | See ESSENTIAL_TOOLS.md; bounded pixels; explicit DPI/background/color limits | Available |
+
+Totals: PDF 20 + Image 20 + Office Productivity 8 + Nepali Utilities 9 = 57. Shared engines reduce implementation duplication without merging tool IDs. Future tools receive new IDs only after scope approval.
 
 ## Phase 02 shared limits
 PDF input is rejected if encrypted, invalid, larger than 40 MiB total, or over 200 pages. At most 20 files; outputs capped at 40 MiB. No uploads. Processing uses a cancellable worker; PDF.js render/text work supports task cancellation. Page copying may lose document-level forms/bookmarks; edits invalidate signatures. JPEG input embeds original pixels (EXIF orientation not applied). PDF text extraction is not OCR. The remaining categories stay planned.

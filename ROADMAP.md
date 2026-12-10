@@ -1,33 +1,29 @@
-# Roadmap and acceptance gates
+# VivaTools roadmap — early v1.0
 
-Each phase requires explicit authorization. Planned does not mean implemented. Practical essentials take priority over tool count. Preserve the original 41; the separately authorized essentials milestones expand the canonical registry.
+Revised 2026-12-10. Prioritize essential, practical tools and a stable early release over tool count. MASTER_PLAN.md defines scope; TOOL_REGISTRY.md defines stable IDs. Preserve all existing functionality. Each remaining priority requires explicit authorization: this roadmap does not authorize implementation, GitHub creation, pushing or deployment.
 
-| Phase | Boundary | Acceptance criteria |
+## Current checkpoint
+
+The original 41 tools are preserved. Essentials A adds eight PDF tools; Essentials B adds eight image tools, giving 57 unique tools: 20 PDF, 20 Image, 8 Office Productivity and 9 Nepali Utilities. Bidirectional Base64 is one tool. Limits and sources are recorded in NEPALI_DATA.md and ESSENTIAL_TOOLS.md. The current session completes only Essentials B, documentation, validation and a local commit.
+
+Completed history: Phase 00 planning; Phase 01 foundation; Phase 02 PDF; Phase 03 Image; Phase 05 Office; Phase 06 Nepali; Essentials A PDF checkpoint. Phase 04 standalone Word/Excel/PowerPoint was skipped and remains deferred. Retain original phase numbers as historical references rather than renumbering accepted work.
+
+## Remaining priorities — ordered, not implemented now
+
+| Order | Priority | Acceptance gate |
 |---|---|---|
-| 00 Planning and initialization | Local Git, identity, eight planning files only | main initialized; verified local identity or recorded blocker; consistent 40-tool registry; Node compatibility/LTS recorded; initial commit only with verified identity |
-| 01 Foundation and design system | App shell, routes, localization, themes, design primitives, test harness, engine contracts | Accessible keyboard navigation; English/Nepali and light/dark layouts on mobile/desktop; lazy route loading; meaningful smoke tests; dependency review recorded; no fake working tools |
-| 02 PDF | Twelve initial PDF tools | Fixture-based output/content/order checks; encryption and malformed-input errors; bounded batches; honest compression results and cleanup |
-| 03 Image | Twelve initial image tools | Pixel dimensions, orientation, format, alpha and metadata checks; batch isolation; memory/cancellation checks across supported browsers |
-| 04 Word, Excel, PowerPoint — deferred | No standalone tools implemented in this scope | Revisit only with explicit authorization; existing Office Productivity tools preserved |
-| 05 Office productivity | Eight initial office tools | Correct arithmetic and totals; usable exports; validated QR outputs; Unicode text and accessible form coverage |
-| 06 Nepali utilities | Nine initial Nepali tools (including Nepal VAT Calculator) | Vetted, licensed calendar/mapping data; round-trip and boundary fixtures within explicit range; Nepal timezone handling; documented lossy cases |
-| 07 File utilities | Approved future file capabilities and reusable archive/export support | Explicit approved scope; safe filenames, bounded archives and path handling; no unapproved initial-release entries |
-| 08 Local AI | Assess OCR and local assistance | Opt-in model downloads with size/license disclosure; offline test after download; browser fallback; accuracy and memory limits published; no silent remote fallback |
-| 09 Advanced conversion | Approved future document conversion | Fidelity fixture matrix, explicit unsupported cases, reproducible conversion checks; no perfect fidelity or insecure redaction claims |
-| 10 PWA, workflows and My Toolkit & Quick Access | Offline shell, updates, approved composable workflows; browser-local personalization | Install/update/offline tests; consent-based persistence; clear cache deletion; cancellation/cleanup; favorites, recents, usage counts, ordering and favorites-only view persist locally without login, database or paid API |
-| 11 QA and optimization | Initial 41 release qualification | All 41 pass functional/error/accessibility/localization/browser checks; privacy/network review; dependency and license review; documented performance budgets and limits |
-| 12 Public release and deployment | Separately authorized release | MIT decision and notices complete; current hosting limits checked; deployment/domain explicitly authorized; HTTPS, smoke checks, rollback and release notes verified |
+| 1 | Document Scanner and local OCR | Explicit tool scope; local capture/import and document correction; reviewed engine/model/language-data licenses and download sizes; opt-in assets; bounded cancellable processing; English/Nepali fixture accuracy and honest OCR limitations; no silent upload |
+| 2 | My Toolkit, Favorites and Quick Access — Phase 10 | Star/unstar, personal toolkit, recently used/most used, custom drag-and-drop and keyboard ordering, favorites-only view; browser-local preferences; reset/clear and storage-denied behavior; no login/database/paid API |
+| 3 | Offline PWA — Phase 10 | Offline shell and previously available assets; clear first-download requirements; service-worker updates/cache deletion; no caching sensitive input files or passwords; install/update/offline tests |
+| 4 | Final UI polish and optimization — Phase 11 | Preserve working functionality; bilingual accessibility, responsive themes, dependency/license review, browser/device coverage, performance/memory budgets and full release regressions; resolve blockers before release |
+| 5 | GitHub and production deployment — Phase 12 | Separate explicit authorization for repository/remote/push and hosting; finalized project license and notices; verified hosting limits; HTTPS/domain configuration, production smoke tests, rollback and release notes |
 
-Future-only phases 04, 07, 08 and 09 may be deferred for the initial release by an explicit roadmap decision. Phases 01, 02, 03, 05, 06, 10 and 11 provide the initial-release gates before 12. No deployment is authorized now.
+## Deferred outside early v1.0
 
-## My Toolkit & Quick Access — Phase 10 only
-Planned: star/unstar favorite tools, personal quick-access toolkit, recently used tools, most used tools, custom drag-and-drop ordering, favorites-only view and persistent browser-local preferences. Acceptance includes keyboard-accessible ordering, reset/clear controls and storage-denied behavior; no login, database or paid API. No personalization is implemented in Phase 03.
+All nonessential planned tools/capabilities are deferred: standalone Word, Excel and PowerPoint; extra file utilities; general local-AI assistance; arbitrary-scene AI background segmentation; advanced document conversions; business-document expansion, bulk certificate/ID-card generation and reusable multi-tool workflow automation. Existing Office generators and all other working tools remain available. Revisit deferred work only through explicit user authorization, not as a prerequisite to finishing the current milestone.
 
-## Office milestone sequencing and Phase 06 addition
-The user authorized Phase 05 Office Productivity after Phase 03; Phase 04 Word/Excel/PowerPoint remains future scope. Phase 06 includes Nepal VAT Calculator: 13% default/configurable rate, inclusive/exclusive VAT, net/VAT/total, NPR formatting and English/Nepali UI. Acceptance requires decimal-rounding and inverse-mode tests, zero/invalid rate handling and clear user-configurable tax assumptions. Do not implement this standalone tool in the Office milestone. Initial release: 12 PDF + 12 Image + 8 Office + 9 Nepali = 41. Phase 10 My Toolkit & Quick Access remains planned as documented above.
+My Toolkit & Quick Access remains Phase 10 with its full planned feature set. Priorities above are planning updates only. No future-priority implementation, remote repository or deployment is part of this session.
 
-## Phase 06 implementation record
-All nine Nepali Utilities implemented under separate user authorization; fixed licensed data and limits in NEPALI_DATA.md. Phase 10 My Toolkit & Quick Access remains future-only. Phase 11 cross-browser release qualification and Phase 12 deployment are not part of this milestone.
+## Validation and checkpoint policy
 
-## Authorized essentials milestones after Phase 06
-A: password protection, known-owner-password unlock, Info/XMP metadata, PDF↔PNG, page sizing/margins, raster grayscale, contact sheets. B: passport photo/sheets, bidirectional Base64, DPI metadata, color picker, reliable solid-background removal, color adjustments, flip/mirror and collage. Focused tests and local checkpoint per milestone; one combined regression run at the end. Defer unreliable implementations explicitly. Word/Excel/PowerPoint are deferred; Phase 10 My Toolkit & Quick Access remains unchanged. No deployment authorized.
+Use focused fixture/browser tests for each implementation milestone and a local Git checkpoint. At the end of the essentials pair run one combined regression suite, strict TypeScript checking and production build. Verify actual generated outputs, failure behavior, cancellation and resource cleanup. Record limitations and any deferred tool honestly; never mark placeholders functional. Resume from checkpoints after interruption rather than repeat completed work.
