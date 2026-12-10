@@ -23,4 +23,4 @@ Document Scanner, local OCR and AI (including arbitrary-scene background segment
 
 Completed history: Phase 00 planning, 01 foundation, 02 PDF, 03 Image, 05 Office, 06 Nepali, Essentials A PDF and B Image. Phase 04 standalone Office formats remains deferred. Phase 10 implements My Toolkit & Quick Access and offline PWA. Phase 11 UI polish adds the compact v1.0 interface, branding and responsive bilingual themes without new tools or engine changes. Retain historical numbering.
 
-Use focused behavioral tests followed by one combined regression, strict TypeScript and production build. Verify actual outputs and failure behavior. Record limitations honestly and create a local checkpoint. Stop after the authorized milestone; publication remains unauthorized.
+Use focused behavioral tests followed by one combined regression, strict TypeScript and production build. Verify actual outputs and failure behavior. Record limitations honestly and create a local checkpoint. Phase 12 publication is now explicitly authorized for vivasvan-byte/vivatools, Cloudflare Pages free hosting and tools.bickyrajak.com.np only. Stop after successful publication and verification.

@@ -22,3 +22,7 @@ Thumbs.db
 # Private processing inputs and scratch artifacts
 private-inputs/
 tmp/
+
+# Release bundles (published as release assets, never source history)
+release-artifacts/
+.wrangler/

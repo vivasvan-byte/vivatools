@@ -22,7 +22,7 @@ Candidates: PDF.js, pdf-lib, Canvas API, OpenCV.js, SheetJS Community Edition, d
 Lazy-load heavy libraries; use workers for expensive work. Bound memory, batch concurrency and input limits. Report actual progress, or honest indeterminate states. Handle invalid, large, encrypted and unsupported files. Release workers, buffers and object URLs. Do not promise perfect Office conversion fidelity or implement cosmetic/insecure PDF redaction. Document browser limitations and assess optional desktop processing separately. Validate Nepali calendar and conversion accuracy using vetted data and reference fixtures.
 
 ## Distribution and delivery
-Proposed MIT license, pending dependency review; no license grant file yet. Future repository: vivasvan-byte/vivatools. Proposed website: tools.bickyrajak.com.np. Proposed hosting: Cloudflare Pages free tier, subject to verified limits at deployment time. None is created or configured by Phase 00.
+Original VivaTools code is MIT licensed; third-party notices and font/data licenses remain separately applicable. See RELEASE_AUDIT.md. Future repository: vivasvan-byte/vivatools. Proposed website: tools.bickyrajak.com.np. Proposed hosting: Cloudflare Pages free tier, subject to verified limits at deployment time. None is created or configured by Phase 00.
 
 ROADMAP.md defines phase gates; ARCHITECTURE.md defines technical boundaries; PROGRESS.md records actual state. Phase 00 authorizes local Git setup, identity and planning documents only. No application scaffolding, source, dependency installs, remote repository, push, deployment, APIs, keys, databases or global Git changes.
 
@@ -37,3 +37,6 @@ Current working catalog: 57 unique tools (20 PDF, 20 Image, 8 Office, 9 Nepali),
 
 ## Phase 11 — final v1.0 UI polish
 Compact bilingual homepage, cards and toolkit dashboard; original SVG branding and consistent PWA icons; release-ready copy and v1.0 badge; accessible light/dark themes, keyboard/touch states and reduced-motion support. No engine rewrite or new processing tools/dependencies. Real-device certification, finalized project license and separately authorized production publication remain release gates.
+
+## Phase 12 — publication authorization
+The user authorized public vivasvan-byte/vivatools with complete history, v1.0.0 tag/release and production ZIP; Cloudflare Pages free plan on main with npm run build / dist; tools.bickyrajak.com.np subdomain only. Preserve all tools and approved UI. No root-domain, nameserver, email or unrelated-site changes. Live verification and account authorization are release gates.

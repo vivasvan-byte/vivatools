@@ -140,3 +140,6 @@ Added @arshad-shah/qpdf-wasm 0.1.0 after inspecting exact wrapper/binary license
 
 ## Essentials image dependency review — Milestone B
 No new image dependencies or models. Native Canvas/ImageBitmap, existing validated decoding/PNG sanitizer and existing pdf-lib generate outputs. Original edge-connected color flood fill implements explicitly scoped solid-background removal; no model weights, downloads or license obligations added. Broad scene segmentation is deferred. Nepal photo presets use official factual dimension guidance, with a historical MRP preset labeled accordingly. Sources, color/DPI/physical-print limitations and memory bounds are documented in ESSENTIAL_TOOLS.md. Existing dependency/font notices remain unchanged.
+
+## v1.0.0 distribution review
+MIT finalized for original code only. All 177 locked dependency entries reviewed; bundled PDF resources and font hashes verified. Complete runtime and fontkit embedded notices added. JSZip MIT alternative selected; build-only MPL components are not distributed in the browser ZIP. Fontkit upstream root-notice packaging limitation is explicitly recorded in RELEASE_AUDIT.md. No dependency or engine was changed.
