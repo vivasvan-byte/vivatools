@@ -6,12 +6,12 @@
   Content-Type: text/javascript; charset=utf-8
   Service-Worker-Allowed: /
 /
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /index.html
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
 /assets/*.wasm
   Content-Type: application/wasm
 /pdf-assets/wasm/*.wasm
