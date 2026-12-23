@@ -7,7 +7,7 @@ export const pdfMeta:Record<string,{icon:typeof Combine;en:string;ne:string}>={
 'pdf-delete-pages':{icon:FileMinus,en:'Remove selected pages from a copy of your PDF.',ne:'PDF को प्रतिलिपिबाट छानिएका पृष्ठ हटाउनुहोस्।'},
 'pdf-extract-pages':{icon:Files,en:'Save selected pages together in a new PDF.',ne:'छानिएका पृष्ठ एउटै नयाँ PDF मा बचत गर्नुहोस्।'},
 'pdf-jpg-to-pdf':{icon:ImagePlus,en:'Place each JPEG on its own image-sized PDF page.',ne:'हरेक JPEG लाई आफ्नै आकारको PDF पृष्ठमा राख्नुहोस्।'},
-'pdf-to-jpg':{icon:Images,en:'Export selected pages as JPEG images at 144 DPI.',ne:'छानिएका पृष्ठ १४४ DPI का JPEG तस्बिरमा निकाल्नुहोस्।'},
+'pdf-to-jpg':{icon:Images,en:'Export pages as high-resolution JPG (150/300/600 DPI) or lossless PNG.',ne:'पृष्ठलाई उच्च-गुणस्तरको JPG (१५०/३००/६०० DPI) वा हानिरहित PNG मा निकाल्नुहोस्।'},
 'pdf-watermark':{icon:Stamp,en:'Add a translucent text watermark to selected pages.',ne:'छानिएका पृष्ठमा अर्धपारदर्शी पाठ वाटरमार्क थप्नुहोस्।'},
 'pdf-page-numbers':{icon:ListOrdered,en:'Number selected pages with a chosen starting number.',ne:'छानेको सुरुवाती सङ्ख्याबाट पृष्ठ नम्बर थप्नुहोस्।'},
 'pdf-text-extract':{icon:TextSearch,en:'Download selectable text from your chosen pages.',ne:'छानिएका पृष्ठको चयनयोग्य पाठ डाउनलोड गर्नुहोस्।'},

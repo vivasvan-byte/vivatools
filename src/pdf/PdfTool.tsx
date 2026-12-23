@@ -4,9 +4,9 @@ import { ArrowLeft, Upload, ArrowUp, ArrowDown, Trash2 } from 'lucide-react';
 import { useText } from '../locale';
 import { toolName } from '../registry';
 import { pdfMeta } from './meta';
-import type { Input, JpgMode, JpgOrientation, JpgPageSize, Options, Output } from './engine';
+import type { CompressLevel, Input, JpgMode, JpgOrientation, JpgPageSize, Options, Output } from './engine';
 import { ToolIllustration, toolThemeVars } from '../ToolIcons';
-import { MAX_BYTES, MAX_FILES, MAX_PAGES } from './limits';
+import { MAX_BYTES, MAX_FILES, MAX_OUTPUT_BYTES, MAX_PAGES } from './limits';
 import { openPdf, renderPage } from './render';
 import MultiOutputResults, { type ResultFile } from './MultiOutputResults';
 import TextExtractResults from './TextExtractResults';
@@ -18,8 +18,12 @@ const size = (n: number) => `${(n / 1024).toFixed(1)} KiB`;
 
 const messages: Record<string, [string, string]> = {
   size: [
-    'Input/output exceeds safety limits: 40 MiB total input/output, 24 megapixels per JPEG, 16 megapixels per rendered page.',
-    'इनपुट वा आउटपुट सीमा नाघ्यो: ४० MiB, प्रति JPEG २४ मेगापिक्सेल, प्रति पृष्ठ १६ मेगापिक्सेल।',
+    'Input/output exceeds safety limits: 40 MiB total input, 100 MiB total output, 24 megapixels per JPEG.',
+    'इनपुट वा आउटपुट सीमा नाघ्यो: ४० MiB इनपुट, १०० MiB आउटपुट, प्रति JPEG २४ मेगापिक्सेल।',
+  ],
+  memory: [
+    'This page exceeds safe browser canvas memory at the selected DPI. Resolution was NOT reduced automatically — please choose a lower DPI (150 or 300 DPI) or fewer pages.',
+    'छानिएको DPI मा यो पृष्ठले सुरक्षित ब्राउजर मेमोरी सीमा नाघ्यो। गुणस्तर स्वतः घटाइएको छैन — कृपया १५० वा ३०० DPI वा कम पृष्ठ छान्नुहोस्।',
   ],
   pages: [
     'Use documents with 1–200 pages total.',
@@ -85,6 +89,11 @@ export default function PdfTool({ id }: { id: string }) {
   const [pageSize, setPageSize] = useState<JpgPageSize>('fit');
   const [orientation, setOrientation] = useState<JpgOrientation>('auto');
   const [margin, setMargin] = useState(0);
+  // Phase 05A quality controls (PDF to JPG defaults: High 300 DPI / 95% JPEG)
+  const [renderDpi, setRenderDpi] = useState<150 | 300 | 600>(300);
+  const [renderFormat, setRenderFormat] = useState<'jpeg' | 'png'>('jpeg');
+  const [jpegQuality, setJpegQuality] = useState<number>(95);
+  const [compressLevel, setCompressLevel] = useState<CompressLevel>('low');
 
   const worker = useRef<Worker | null>(null);
   const rejectJob = useRef<((reason: Error) => void) | null>(null);
@@ -303,28 +312,70 @@ export default function PdfTool({ id }: { id: string }) {
         };
         const doc = await loading.promise;
         let totalBytes = 0;
+        const scale = renderDpi / 72;
+        const mime = renderFormat === 'png' ? 'image/png' : 'image/jpeg';
+        const ext = renderFormat === 'png' ? 'png' : 'jpg';
+        const qualityArg = renderFormat === 'jpeg' ? jpegQuality / 100 : undefined;
+
         for (let i = 0; i < selection.length; i++) {
           if (seq !== token.current) throw Error('cancelled');
           const n = selection[i];
           canvas = document.createElement('canvas');
-          const render = await renderPage(doc, n + 1, canvas, 2);
+          const render = await renderPage(doc, n + 1, canvas, scale);
           cancelRender.current = () => {
             render.task.cancel();
             void loading?.destroy();
           };
           await render.task.promise;
-          const blob = await new Promise<Blob | null>(r => canvas!.toBlob(r, 'image/jpeg', 0.9));
-          if (!blob) throw Error('invalid');
-          totalBytes += blob.size;
-          if (totalBytes > MAX_BYTES) throw Error('size');
-          outputs.push({
-            data: new Uint8Array(await blob.arrayBuffer()),
-            name: `page-${n + 1}.jpg`,
-            type: 'image/jpeg',
-          });
+          const blob = await new Promise<Blob | null>(r => canvas!.toBlob(r, mime, qualityArg));
+          const outW = render.width;
+          const outH = render.height;
           render.page.cleanup();
           canvas.width = canvas.height = 0;
+          if (!blob) throw Error('memory');
+          totalBytes += blob.size;
+          if (totalBytes > MAX_OUTPUT_BYTES) throw Error('size');
+          outputs.push({
+            data: new Uint8Array(await blob.arrayBuffer()),
+            name: `page-${n + 1}-${renderDpi}dpi.${ext}`,
+            type: mime,
+            width: outW,
+            height: outH,
+          });
           setProgress({ done: i + 1, total: selection.length });
+        }
+      } else if (id === 'pdf-compress-basic' && compressLevel === 'high') {
+        loading = openPdf(inputs[0].data);
+        cancelRender.current = () => {
+          void loading?.destroy();
+        };
+        const doc = await loading.promise;
+        const { PDFDocument } = await import('pdf-lib');
+        const outDoc = await PDFDocument.create();
+        for (let i = 0; i < doc.numPages; i++) {
+          if (seq !== token.current) throw Error('cancelled');
+          canvas = document.createElement('canvas');
+          const render = await renderPage(doc, i + 1, canvas, 120 / 72);
+          cancelRender.current = () => {
+            render.task.cancel();
+            void loading?.destroy();
+          };
+          await render.task.promise;
+          const vp1 = render.page.getViewport({ scale: 1 });
+          const blob = await new Promise<Blob | null>(r => canvas!.toBlob(r, 'image/jpeg', 0.7));
+          render.page.cleanup();
+          canvas.width = canvas.height = 0;
+          if (!blob) throw Error('invalid');
+          const jpg = await outDoc.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+          const p = outDoc.addPage([vp1.width, vp1.height]);
+          p.drawImage(jpg, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+          setProgress({ done: i + 1, total: doc.numPages });
+        }
+        const compactBytes = await outDoc.save({ useObjectStreams: true, addDefaultPage: false });
+        if (compactBytes.length < inputs[0].data.length) {
+          outputs = [{ data: compactBytes, name: 'compressed-compact.pdf', type: 'application/pdf' }];
+        } else {
+          outputs = [{ data: inputs[0].data.slice(), name: 'original.pdf', type: 'application/pdf', unchanged: true }];
         }
       } else {
         outputs = (
@@ -337,12 +388,13 @@ export default function PdfTool({ id }: { id: string }) {
             pageSize,
             orientation,
             margin,
+            compressLevel,
           })
         ).outputs!;
       }
 
       if (seq !== token.current) return;
-      if (outputs.reduce((n, o) => n + o.data.length, 0) > MAX_BYTES) throw Error('size');
+      if (outputs.reduce((n, o) => n + o.data.length, 0) > MAX_OUTPUT_BYTES) throw Error('size');
 
       const downloads: ResultFile[] = outputs.map((o, idx) => {
         const blob = new Blob([o.data.slice().buffer as ArrayBuffer], { type: o.type });
@@ -355,6 +407,8 @@ export default function PdfTool({ id }: { id: string }) {
           size: o.data.length,
           type: o.type,
           unchanged: o.unchanged,
+          width: o.width,
+          height: o.height,
           blob,
         };
       });
@@ -666,6 +720,87 @@ export default function PdfTool({ id }: { id: string }) {
             </>
           )}
 
+          {id === 'pdf-to-jpg' && (
+            <>
+              <label>
+                {t('Quality preset', 'गुणस्तर प्रिसेट')}
+                <select
+                  disabled={busy}
+                  value={renderDpi}
+                  onChange={e => {
+                    clearOutputs();
+                    const nextDpi = Number(e.target.value) as 150 | 300 | 600;
+                    setRenderDpi(nextDpi);
+                    if (nextDpi === 150) setJpegQuality(85);
+                    else if (nextDpi === 300) setJpegQuality(95);
+                    else setJpegQuality(100);
+                  }}
+                >
+                  <option value={150}>{t('Standard — 150 DPI (85% quality)', 'सामान्य — १५० DPI (८५%)')}</option>
+                  <option value={300}>{t('High — 300 DPI (95% quality, recommended)', 'उच्च — ३०० DPI (९५%, सिफारिस)')}</option>
+                  <option value={600}>{t('Ultra HD — 600 DPI (100% quality)', 'अल्ट्रा HD — ६०० DPI (१००%)')}</option>
+                </select>
+              </label>
+
+              <label>
+                {t('Output format', 'नतिजा ढाँचा')}
+                <select
+                  disabled={busy}
+                  value={renderFormat}
+                  onChange={e => {
+                    clearOutputs();
+                    setRenderFormat(e.target.value as 'jpeg' | 'png');
+                  }}
+                >
+                  <option value="jpeg">{t('JPEG (.jpg) — smaller, high quality', 'JPEG (.jpg) — सानो, उच्च गुणस्तर')}</option>
+                  <option value="png">{t('PNG (.png) — lossless', 'PNG (.png) — हानिरहित')}</option>
+                </select>
+              </label>
+
+              {renderFormat === 'jpeg' && (
+                <label>
+                  {t(`JPEG quality: ${jpegQuality}%`, `JPEG गुणस्तर: ${jpegQuality}%`)}
+                  <input
+                    type="range"
+                    min={50}
+                    max={100}
+                    step={1}
+                    disabled={busy}
+                    value={jpegQuality}
+                    onChange={e => {
+                      clearOutputs();
+                      setJpegQuality(Number(e.target.value));
+                    }}
+                  />
+                </label>
+              )}
+            </>
+          )}
+
+          {id === 'pdf-compress-basic' && (
+            <label>
+              {t('Compression level', 'सङ्कुचन स्तर')}
+              <select
+                disabled={busy}
+                value={compressLevel}
+                onChange={e => {
+                  clearOutputs();
+                  setCompressLevel(e.target.value as CompressLevel);
+                }}
+              >
+                <option value="low">
+                  {t('Low — Lossless structure optimization (best quality)', 'कम — हानिरहित अनुकूलन (सर्वोत्तम गुणस्तर)')}
+                </option>
+                <option value="balanced">
+                  {t('Balanced — Lossless + remove Info metadata', 'सन्तुलित — हानिरहित + मेटाडाटा हटाउनुहोस्')}
+                </option>
+                <option value="high">
+                  {t('High — Compact raster 120 DPI (lossy, text becomes images)', 'उच्च — सानो रास्टर १२० DPI (पाठ तस्बिर बन्छ)')}
+                </option>
+              </select>
+            </label>
+          )}
+
           {id === 'pdf-rotate' && (
             <label>
               {t('Clockwise rotation', 'घडीको दिशामा घुमाइ')}
@@ -720,12 +855,26 @@ export default function PdfTool({ id }: { id: string }) {
           )}
         </div>
 
+        {id === 'pdf-to-jpg' && renderDpi === 600 && (
+          <p className="notice">
+            {t(
+              'Ultra HD (600 DPI) renders directly at full vector resolution (~34.8 MP per A4 page). Pages are processed sequentially and never silently downscaled; if device memory is exceeded, an error will be shown.',
+              'अल्ट्रा HD (६०० DPI) ले सिधै पूर्ण भेक्टर रिजोलुसनमा रेन्डर गर्छ। पृष्ठहरू क्रमशः प्रशोधन हुन्छन् र स्वतः घटाइँदैनन्; मेमोरी सीमा नाघे त्रुटि देखाइन्छ।'
+            )}
+          </p>
+        )}
+
         {id === 'pdf-compress-basic' && (
           <p>
-            {t(
-              'Lossless object-stream optimization only: images and searchable text are not rasterized or recompressed. Already optimized PDFs may not shrink. If the result is larger, the original bytes are returned. This is not a PDF/A or signature-preservation guarantee.',
-              'वस्तु स्ट्रिमको हानिरहित अनुकूलन मात्र: तस्बिर र खोज्न मिल्ने पाठलाई पुनःतस्बिर वा सङ्कुचन गरिँदैन। पहिले अनुकूलित PDF सानो नहुन सक्छ। नतिजा ठूलो भए मूल बाइट फर्काइन्छ। PDF/A वा हस्ताक्षर संरक्षणको ग्यारेन्टी होइन।'
-            )}
+            {compressLevel === 'high'
+              ? t(
+                  'High compression is explicitly lossy: pages are rasterized to 120 DPI JPEG (70% quality). Selectable text and vectors become pixels. If the result is not smaller, the original file is returned.',
+                  'उच्च सङ्कुचनमा पृष्ठहरू १२० DPI JPEG (७०%) तस्बिरमा रूपान्तरण हुन्छन्। पाठ र भेक्टर पिक्सेल बन्छन्। नतिजा सानो नभए मूल फाइल फर्काइन्छ।'
+                )
+              : t(
+                  'Lossless object-stream optimization only: images, fonts, and searchable text are never rasterized or recompressed. If the result is larger, the original bytes are returned.',
+                  'वस्तु स्ट्रिमको हानिरहित अनुकूलन मात्र: तस्बिर, फन्ट र खोज्न मिल्ने पाठलाई पुनःतस्बिर वा सङ्कुचन गरिँदैन। नतिजा ठूलो भए मूल बाइट फर्काइन्छ।'
+                )}
           </p>
         )}
 
@@ -741,8 +890,8 @@ export default function PdfTool({ id }: { id: string }) {
         {imageMode && (
           <p>
             {t(
-              'JPEG pixels are embedded directly without recompression. EXIF orientation is not applied; rotate your JPEG first if needed.',
-              'JPEG पिक्सेल पुनःसङ्कुचन नगरी राखिन्छ। EXIF दिशा लागू हुँदैन; आवश्यक भए पहिले तस्बिर घुमाउनुहोस्।'
+              'Original JPEG bytes and resolution are embedded directly without recompression. EXIF orientation tags are applied automatically to keep rotated photos upright.',
+              'मूल JPEG बाइट र रिजोलुसन पुनःसङ्कुचन नगरी राखिन्छ। घुमेका फोटो सिधा राख्न EXIF दिशा स्वतः लागू हुन्छ।'
             )}
           </p>
         )}

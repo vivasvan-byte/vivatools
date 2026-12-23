@@ -1,11 +1,13 @@
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import { MAX_BYTES, MAX_PAGES, MAX_FILES } from './limits';
+import { readJpegExifOrientation } from './exif';
 
 export type Input = { name: string; data: Uint8Array };
 
 export type JpgMode = 'combine' | 'separate';
 export type JpgPageSize = 'fit' | 'a4' | 'letter';
 export type JpgOrientation = 'auto' | 'portrait' | 'landscape';
+export type CompressLevel = 'low' | 'balanced' | 'high';
 
 export type Options = {
   pages?: number[];
@@ -16,9 +18,10 @@ export type Options = {
   pageSize?: JpgPageSize;
   orientation?: JpgOrientation;
   margin?: number;
+  compressLevel?: CompressLevel;
 };
 
-export type Output = { name: string; data: Uint8Array; type: string; unchanged?: boolean };
+export type Output = { name: string; data: Uint8Array; type: string; unchanged?: boolean; width?: number; height?: number };
 
 const PAGE_DIMS: Record<'a4' | 'letter', [number, number]> = {
   a4: [595.28, 841.89],
@@ -35,16 +38,34 @@ function drawJpgOnPage(
   image: Awaited<ReturnType<PDFDocument['embedJpg']>>,
   pageSize: JpgPageSize,
   orientation: JpgOrientation,
-  margin: number
+  margin: number,
+  exifOrientation = 1
 ) {
   const safeMargin = Number.isFinite(margin) ? Math.max(0, Math.min(72, margin)) : 0;
+  // EXIF orientations 6 (90° CW), 8 (270° CW), 3 (180°) applied without recompressing JPEG pixels
+  const rot = exifOrientation === 6 ? 270 : exifOrientation === 8 ? 90 : exifOrientation === 3 ? 180 : 0;
+  const swapped = rot === 90 || rot === 270;
+  const effW = swapped ? image.height : image.width;
+  const effH = swapped ? image.width : image.height;
+
+  const drawRotated = (page: ReturnType<PDFDocument['addPage']>, x: number, y: number, drawW: number, drawH: number) => {
+    if (rot === 0) {
+      page.drawImage(image, { x, y, width: drawW, height: drawH });
+    } else if (rot === 270) {
+      page.drawImage(image, { x, y: y + drawH, width: drawH, height: drawW, rotate: degrees(-90) });
+    } else if (rot === 90) {
+      page.drawImage(image, { x: x + drawW, y, width: drawH, height: drawW, rotate: degrees(90) });
+    } else if (rot === 180) {
+      page.drawImage(image, { x: x + drawW, y: y + drawH, width: drawW, height: drawH, rotate: degrees(180) });
+    }
+  };
 
   if (pageSize === 'fit') {
-    const scale = Math.min(1, 14400 / image.width, 14400 / image.height);
-    const imgW = image.width * scale;
-    const imgH = image.height * scale;
+    const scale = Math.min(1, 14400 / effW, 14400 / effH);
+    const imgW = effW * scale;
+    const imgH = effH * scale;
     const page = doc.addPage([imgW + safeMargin * 2, imgH + safeMargin * 2]);
-    page.drawImage(image, { x: safeMargin, y: safeMargin, width: imgW, height: imgH });
+    drawRotated(page, safeMargin, safeMargin, imgW, imgH);
     return;
   }
 
@@ -52,7 +73,7 @@ function drawJpgOnPage(
   let pageW = baseW;
   let pageH = baseH;
   const isLandscape =
-    orientation === 'landscape' || (orientation === 'auto' && image.width > image.height);
+    orientation === 'landscape' || (orientation === 'auto' && effW > effH);
   if (isLandscape) {
     pageW = baseH;
     pageH = baseW;
@@ -60,14 +81,14 @@ function drawJpgOnPage(
 
   const maxW = Math.max(10, pageW - safeMargin * 2);
   const maxH = Math.max(10, pageH - safeMargin * 2);
-  const scale = Math.min(maxW / image.width, maxH / image.height);
-  const drawW = image.width * scale;
-  const drawH = image.height * scale;
+  const scale = Math.min(maxW / effW, maxH / effH);
+  const drawW = effW * scale;
+  const drawH = effH * scale;
   const x = (pageW - drawW) / 2;
   const y = (pageH - drawH) / 2;
 
   const page = doc.addPage([pageW, pageH]);
-  page.drawImage(image, { x, y, width: drawW, height: drawH });
+  drawRotated(page, x, y, drawW, drawH);
 }
 
 export function selected(pages: number[] | undefined, count: number) {
@@ -132,7 +153,8 @@ export async function processPdf(
           throw Error('jpeg');
         }
         if (image.width * image.height > 24000000) throw Error('size');
-        drawJpgOnPage(doc, image, pageSize, orientation, margin);
+        const exif = readJpegExifOrientation(bytes);
+        drawJpgOnPage(doc, image, pageSize, orientation, margin, exif);
         const name = `${String(i + 1).padStart(2, '0')}-${sanitizeStem(inputs[i].name, `image-${i + 1}`)}.pdf`;
         results.push(output(await doc.save(), name));
         progress(i + 1, inputs.length);
@@ -151,7 +173,8 @@ export async function processPdf(
         throw Error('jpeg');
       }
       if (image.width * image.height > 24000000) throw Error('size');
-      drawJpgOnPage(doc, image, pageSize, orientation, margin);
+      const exif = readJpegExifOrientation(bytes);
+      drawJpgOnPage(doc, image, pageSize, orientation, margin, exif);
       progress(i + 1, inputs.length);
     }
     return [output(await doc.save(), 'images.pdf')];
@@ -178,6 +201,15 @@ export async function processPdf(
   const pages = selected(options.pages, doc.getPageCount());
 
   if (id === 'pdf-compress-basic') {
+    const level: CompressLevel = options.compressLevel ?? 'low';
+    if (level === 'balanced') {
+      doc.setTitle('');
+      doc.setAuthor('');
+      doc.setSubject('');
+      doc.setKeywords([]);
+      doc.setCreator('');
+      doc.setProducer('');
+    }
     const optimized = await doc.save({
       useObjectStreams: true,
       addDefaultPage: false,

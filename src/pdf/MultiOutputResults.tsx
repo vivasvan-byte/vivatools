@@ -19,6 +19,8 @@ export type ResultFile = {
   size: number;
   type: string;
   unchanged?: boolean;
+  width?: number;
+  height?: number;
   blob: Blob;
 };
 
@@ -284,7 +286,10 @@ export default function MultiOutputResults({
 
               <div className="v2-output-info">
                 <strong title={item.name}>{item.name}</strong>
-                <small>{formatSize(item.size)}</small>
+                <small>
+                  {formatSize(item.size)}
+                  {item.width && item.height ? ` · ${item.width} × ${item.height} px` : ''}
+                </small>
               </div>
 
               <div className="v2-output-actions">
@@ -324,7 +329,12 @@ export default function MultiOutputResults({
             <div className="v2-modal-head">
               <div>
                 <strong>{previewItem.name}</strong>
-                <small>{formatSize(previewItem.size)}</small>
+                <small>
+                  {formatSize(previewItem.size)}
+                  {previewItem.width && previewItem.height
+                    ? ` · ${previewItem.width} × ${previewItem.height} px`
+                    : ''}
+                </small>
               </div>
               <div className="v2-modal-actions">
                 <button
