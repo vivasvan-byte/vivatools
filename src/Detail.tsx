@@ -1,12 +1,123 @@
-import {essentialMeta} from './essential/meta';
-const EssentialTool=lazy(()=>import('./essential/EssentialTool'));
-import {lazy,Suspense} from 'react';
-const PdfTool=lazy(()=>import('./pdf/PdfTool'));
-const ImageTool=lazy(()=>import('./image/ImageTool'));
-const NepaliTool=lazy(()=>import('./nepali/NepaliTool'));
-const OfficeTool=lazy(()=>import('./office/OfficeTool'));
-import {Link,useParams} from 'react-router-dom';
-import {Clock,ArrowLeft,ShieldCheck} from 'lucide-react';
-import {useText} from './locale';
-import {tools,toolName} from './registry';
-export default function Detail({kind}:{kind?:string}){const {id}=useParams();const tool=tools.find(t=>t.id===id&&t.status==='available');const t=useText();if(tool&&essentialMeta[tool.id])return <Suspense fallback={<p>{t('Loading…','लोड हुँदैछ…')}</p>}><EssentialTool key={tool.id} id={tool.id}/></Suspense>;if(tool?.category==='pdf')return <Suspense fallback={<p>{t('Loading…','लोड हुँदैछ…')}</p>}><PdfTool key={tool.id} id={tool.id}/></Suspense>;if(tool?.category==='image')return <Suspense fallback={<p>{t('Loading…','लोड हुँदैछ…')}</p>}><ImageTool key={tool.id} id={tool.id}/></Suspense>;if(tool?.category==='office')return <Suspense fallback={<p>{t('Loading…','लोड हुँदैछ…')}</p>}><OfficeTool key={tool.id} id={tool.id}/></Suspense>;if(tool?.category==='nepali'&&tool.status==='available')return <Suspense fallback={<p>{t('Loading…','लोड हुँदैछ…')}</p>}><NepaliTool key={tool.id} id={tool.id}/></Suspense>;const title=kind==='about'?t('Thoughtful tools. Everyday possibilities.','सरल उपकरण। दैनिक सम्भावना।'):kind==='privacy'?t('Your files deserve privacy.','तपाईंका फाइलको गोपनीयता महत्त्वपूर्ण छ।'):tool?t(tool.name,toolName(tool.id,true)):t('Page not found','पृष्ठ भेटिएन');return <article className="detail wrap"><Link className="back" to="/"><ArrowLeft size={17}/>{t('Back to all tools','सबै उपकरणमा फर्कनुहोस्')}</Link><div className="detail-panel">{kind==='privacy'?<ShieldCheck size={36}/>:<Clock size={36}/>}<h1>{title}</h1>{tool?<><span className="badge">{t('Coming soon','चाँडै आउँदैछ')}</span><p>{t('This tool is planned, but is not functional yet. No files can be selected, uploaded or processed here.','यो उपकरण योजनामा छ, तर अहिले काम गर्दैन। यहाँ फाइल छान्न, अपलोड वा प्रशोधन गर्न सकिँदैन।')}</p><p>{t(`Planned approach: ${tool.description}.`,'हामी यस उपकरणलाई स्थानीय प्रशोधन र स्पष्ट सीमासहित विकास गर्ने योजनामा छौँ।')}</p></>:kind==='privacy'?<><p>{t('PDF, image, office and Nepali tools process files, text and calculations locally in your browser. There are no uploads, accounts, analytics or backend services.','PDF, तस्बिर, कार्यालय र नेपाली उपकरणले फाइल, पाठ र गणना ब्राउजरमै प्रशोधन गर्छन्। अपलोड, खाता, विश्लेषण वा ब्याकएन्ड सेवा छैन।')}</p><p>{t('Theme, language, ordered favorite tool IDs and tool-page visit counts/timestamps are saved locally. Clear usage in My Toolkit; clear browser site data to remove all preferences. Blocked storage uses session memory only.','थिम, भाषा, मनपर्ने उपकरण र पृष्ठ भ्रमणको सङ्ख्या/समय स्थानीय रूपमा रहन्छ। मेरो उपकरणमा इतिहास हटाउनुहोस्; सबै रोजाइ हटाउन साइट डेटा मेटाउनुहोस्।')}</p><p>{t('Offline storage contains only shipped application assets, fonts and processing libraries. Uploaded documents, images, passwords and form contents are never cached. The first complete download requires internet; browser storage can be evicted.','अफलाइन भण्डारणमा एप, फन्ट र प्रशोधन लाइब्रेरी मात्र रहन्छन्। तपाईंका फाइल, पासवर्ड र फारम कहिल्यै क्यास हुँदैनन्। पहिलो पूर्ण डाउनलोडका लागि इन्टरनेट चाहिन्छ; ब्राउजरले क्यास हटाउन सक्छ।')}</p></>:kind==='about'?<><p>{t('VivaTools brings 57 practical tools together: free to use, without registration, ads, subscriptions or imposed watermarks.','VivaTools मा ५७ उपयोगी उपकरण छन्: निःशुल्क, दर्ता, विज्ञापन, सदस्यता वा थपिएको वाटरमार्कबिना।')}</p><p>{t('Built by Vivasvan Byte for everyday PDF, image, office and Nepali tasks. Your files are processed locally, and favorites keep your most useful tools close.','दैनिक PDF, तस्बिर, कार्यालय र नेपाली कामका लागि Vivasvan Byte द्वारा निर्मित। फाइल स्थानीय रूपमा प्रशोधन हुन्छन् र मनपर्ने उपकरण सजिलै भेटिन्छन्।')}</p></>:<p>{t('This address does not match a page in VivaTools.','यो ठेगानामा VivaTools को पृष्ठ छैन।')}</p>}</div></article>}
+import { lazy, Suspense } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ShieldCheck, Clock, Sparkles } from 'lucide-react';
+import { useText } from './locale';
+import { tools, toolName, type ToolRecord } from './registry';
+import { ToolIllustration, toolThemeVars } from './ToolIcons';
+import { essentialMeta } from './essential/meta';
+
+const EssentialTool = lazy(() => import('./essential/EssentialTool'));
+const PdfTool = lazy(() => import('./pdf/PdfTool'));
+const NepaliTool = lazy(() => import('./nepali/NepaliTool'));
+
+export default function Detail({ kind }: { kind?: string }) {
+  const { id } = useParams();
+  const tool = (tools as ToolRecord[]).find(t => t.id === id);
+  const t = useText();
+
+  if (tool && tool.status === 'available') {
+    if (essentialMeta[tool.id]) {
+      return (
+        <Suspense fallback={<p className="wrap loading-msg">{t('Loading…', 'लोड हुँदैछ…')}</p>}>
+          <EssentialTool key={tool.id} id={tool.id} />
+        </Suspense>
+      );
+    }
+    if (tool.category === 'pdf') {
+      return (
+        <Suspense fallback={<p className="wrap loading-msg">{t('Loading…', 'लोड हुँदैछ…')}</p>}>
+          <PdfTool key={tool.id} id={tool.id} />
+        </Suspense>
+      );
+    }
+    if (tool.category === 'nepali') {
+      return (
+        <Suspense fallback={<p className="wrap loading-msg">{t('Loading…', 'लोड हुँदैछ…')}</p>}>
+          <NepaliTool key={tool.id} id={tool.id} />
+        </Suspense>
+      );
+    }
+  }
+
+  const title =
+    kind === 'about'
+      ? t('Thoughtful tools. Built for speed and privacy.', 'छिटो, सुन्दर र गोपनीय दैनिक उपकरण।')
+      : kind === 'privacy'
+      ? t('Your files deserve privacy.', 'तपाईंका फाइलको गोपनीयता महत्त्वपूर्ण छ।')
+      : tool
+      ? t(tool.name, toolName(tool.id, true))
+      : t('Page not found', 'पृष्ठ भेटिएन');
+
+  return (
+    <article className="detail wrap">
+      <Link className="back" to="/">
+        <ArrowLeft size={17} />
+        {t('Back to all tools', 'सबै उपकरणमा फर्कनुहोस्')}
+      </Link>
+      <div className="detail-panel" style={tool ? toolThemeVars(tool.id) : undefined}>
+        {tool ? (
+          <div className="v2-planned-hero">
+            <ToolIllustration id={tool.id} size={72} />
+            <div>
+              <span className="v2-planned-pill">
+                <Clock size={13} />
+                {t('Scheduled for Phase 05', 'चरण ०५ मा आउँदैछ')}
+              </span>
+              <h1>{title}</h1>
+            </div>
+          </div>
+        ) : kind === 'privacy' ? (
+          <ShieldCheck size={40} />
+        ) : (
+          <Sparkles size={40} />
+        )}
+        {!tool && <h1>{title}</h1>}
+        {tool ? (
+          <>
+            <p>
+              {t(
+                'This tool is part of the VivaTools 2.0 catalog and is scheduled for real browser-local implementation in Phase 05. No files are uploaded or processed here yet.',
+                'यो उपकरण VivaTools 2.0 सूचीमा समावेश छ र चरण ०५ मा वास्तविक स्थानीय प्रशोधनसहित उपलब्ध हुनेछ। अहिले यहाँ फाइल अपलोड वा प्रशोधन हुँदैन।'
+              )}
+            </p>
+            <p className="notice">
+              {t(`Planned scope: ${tool.description}`, `योजना: ${tool.description}`)}
+            </p>
+          </>
+        ) : kind === 'privacy' ? (
+          <>
+            <p>
+              {t(
+                'VivaTools 2.0 processes documents and Nepali calculations locally in your browser. There are no file uploads, mandatory accounts, ads, analytics, or paid backend APIs.',
+                'VivaTools 2.0 ले कागजात र नेपाली गणना ब्राउजरमै प्रशोधन गर्छ। फाइल अपलोड, खाता, विज्ञापन, विश्लेषण वा सशुल्क ब्याकएन्ड छैन।'
+              )}
+            </p>
+            <p>
+              {t(
+                'Theme, language, ordered favorites, and tool-page visit counts stay in browser storage only. Uploaded documents, passwords, and outputs are never cached.',
+                'थिम, भाषा, मनपर्ने उपकरण र पृष्ठ भ्रमण सङ्ख्या ब्राउजरमै रहन्छ। अपलोड गरिएका फाइल, पासवर्ड र नतिजा कहिल्यै क्यास हुँदैनन्।'
+              )}
+            </p>
+          </>
+        ) : kind === 'about' ? (
+          <>
+            <p>
+              {t(
+                'VivaTools 2.0 brings 27 focused document and Nepali utilities into one colorful, fast, privacy-first web app — completely free with no registration, ads, or imposed watermarks.',
+                'VivaTools 2.0 ले २७ उपयोगी कागजात र नेपाली उपकरणलाई एउटै छिटो, रंगीन र गोपनीय एपमा समेटेको छ — निःशुल्क, दर्ता, विज्ञापन र वाटरमार्कबिना।'
+              )}
+            </p>
+            <p>
+              {t(
+                'Developed by Vivasvan Byte. Every supported tool runs locally in your browser and works offline once cached.',
+                'Vivasvan Byte द्वारा विकसित। प्रत्येक समर्थित उपकरण ब्राउजरमै चल्छ र क्यास भएपछि अफलाइन काम गर्छ।'
+              )}
+            </p>
+          </>
+        ) : (
+          <p>{t('This address does not match a page in VivaTools.', 'यो ठेगानामा VivaTools को पृष्ठ भेटिएन।')}</p>
+        )}
+      </div>
+    </article>
+  );
+}

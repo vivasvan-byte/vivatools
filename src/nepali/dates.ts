@@ -1,5 +1,5 @@
 import {bsMonths} from './bs-data.ts';
-import {latinDigits} from '../office/calculations.ts';
+import {latinDigits} from '../shared/calculations.ts';
 export type Civil={year:number;month:number;day:number};
 export const months=['Baisakh','Jestha','Asar','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
 export const monthsNe=['वैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत'];

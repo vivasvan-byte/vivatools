@@ -1,401 +1,218 @@
 [
   {
+    "id": "pdf-merge",
     "name": "Merge PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Copy selected pages into new document",
-    "id": "pdf-merge"
+    "group": "essential",
+    "description": "Combine multiple PDF files into one document."
   },
   {
+    "id": "pdf-split",
     "name": "Split PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Create files from validated page ranges",
-    "id": "pdf-split"
+    "group": "essential",
+    "description": "Split a PDF into separate single-page files."
   },
   {
-    "name": "Rotate PDF",
+    "id": "pdf-compress-basic",
+    "name": "Compress PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Apply page rotation metadata",
-    "id": "pdf-rotate"
+    "group": "essential",
+    "description": "Reduce PDF file size while preserving quality."
   },
   {
-    "name": "Organize PDF",
-    "status": "available",
+    "id": "pdf-to-word",
+    "name": "PDF to Word",
+    "status": "planned",
     "category": "pdf",
-    "description": "Thumbnail preview and ordered page copy",
-    "id": "pdf-organize"
+    "group": "essential",
+    "description": "Convert PDF documents into editable Word files."
   },
   {
-    "name": "Delete PDF Pages",
-    "status": "available",
+    "id": "word-to-pdf",
+    "name": "Word to PDF",
+    "status": "planned",
     "category": "pdf",
-    "description": "Copy remaining pages",
-    "id": "pdf-delete-pages"
+    "group": "essential",
+    "description": "Convert Word documents into clean PDF files."
   },
   {
-    "name": "Extract PDF Pages",
-    "status": "available",
+    "id": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "status": "planned",
     "category": "pdf",
-    "description": "Copy chosen pages into one output",
-    "id": "pdf-extract-pages"
+    "group": "essential",
+    "description": "Extract PDF tables into Excel spreadsheets."
   },
   {
-    "name": "JPG to PDF",
-    "status": "available",
+    "id": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "status": "planned",
     "category": "pdf",
-    "description": "Embed images on sized pages",
-    "id": "pdf-jpg-to-pdf"
+    "group": "essential",
+    "description": "Convert Excel spreadsheets into printable PDFs."
   },
   {
+    "id": "pdf-edit",
+    "name": "Edit PDF",
+    "status": "planned",
+    "category": "pdf",
+    "group": "essential",
+    "description": "Add text, images, signatures, shapes, and drawings."
+  },
+  {
+    "id": "pdf-to-jpg",
     "name": "PDF to JPG",
     "status": "available",
     "category": "pdf",
-    "description": "Render pages then encode JPEG",
-    "id": "pdf-to-jpg"
+    "group": "essential",
+    "description": "Convert PDF pages into crisp JPG images."
   },
   {
-    "name": "PDF Watermark",
+    "id": "pdf-jpg-to-pdf",
+    "name": "JPG to PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Add user-chosen text/image overlay",
-    "id": "pdf-watermark"
+    "group": "essential",
+    "description": "Turn JPG images into clean, sized PDF pages."
   },
   {
-    "name": "PDF Page Numbers",
+    "id": "pdf-protect",
+    "name": "Protect PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Draw numbers with configurable start/position",
-    "id": "pdf-page-numbers"
+    "group": "essential",
+    "description": "Encrypt your PDF locally with AES-256 password protection."
   },
   {
-    "name": "PDF Text Extraction",
+    "id": "pdf-text-extract",
+    "name": "Extract PDF Text",
     "status": "available",
     "category": "pdf",
-    "description": "Extract text layer into text output",
-    "id": "pdf-text-extract"
+    "group": "essential",
+    "description": "Extract copyable text from selectable PDF pages."
   },
   {
-    "name": "Basic PDF Compression",
+    "id": "pdf-rotate",
+    "name": "Rotate PDF",
     "status": "available",
     "category": "pdf",
-    "description": "Best-effort structural reserialization; optional explicitly lossy raster path",
-    "id": "pdf-compress-basic"
+    "group": "additional",
+    "description": "Rotate selected pages by 90, 180, or 270 degrees."
   },
   {
-    "name": "Compress Image",
+    "id": "pdf-delete-pages",
+    "name": "Delete Pages",
     "status": "available",
-    "category": "image",
-    "description": "Decode and re-encode with selected quality",
-    "id": "image-compress"
+    "category": "pdf",
+    "group": "additional",
+    "description": "Remove unwanted pages from a copy of your PDF."
   },
   {
-    "name": "Resize Image",
+    "id": "pdf-organize",
+    "name": "Reorder Pages",
     "status": "available",
-    "category": "image",
-    "description": "Scale to explicit dimensions/aspect policy",
-    "id": "image-resize"
+    "category": "pdf",
+    "group": "additional",
+    "description": "Preview and rearrange pages into a new PDF."
   },
   {
-    "name": "Crop Image",
+    "id": "pdf-page-numbers",
+    "name": "Add Page Numbers",
     "status": "available",
-    "category": "image",
-    "description": "Export selected pixel rectangle",
-    "id": "image-crop"
+    "category": "pdf",
+    "group": "additional",
+    "description": "Insert page numbers with a chosen starting value."
   },
   {
-    "name": "Rotate Image",
+    "id": "pdf-watermark",
+    "name": "Add Watermark",
     "status": "available",
-    "category": "image",
-    "description": "Transform canvas and resize bounds",
-    "id": "image-rotate"
+    "category": "pdf",
+    "group": "additional",
+    "description": "Overlay a translucent text watermark on pages."
   },
   {
-    "name": "JPG to PNG",
+    "id": "pdf-unlock",
+    "name": "Unlock PDF",
     "status": "available",
-    "category": "image",
-    "description": "Decode JPEG and encode PNG",
-    "id": "image-jpg-to-png"
+    "category": "pdf",
+    "group": "additional",
+    "description": "Remove PDF encryption with the known owner password."
   },
   {
-    "name": "PNG to JPG",
-    "status": "available",
-    "category": "image",
-    "description": "Flatten alpha on chosen background, encode JPEG",
-    "id": "image-png-to-jpg"
-  },
-  {
-    "name": "Convert to WebP",
-    "status": "available",
-    "category": "image",
-    "description": "Re-encode static supported image",
-    "id": "image-to-webp"
-  },
-  {
-    "name": "Remove Image Metadata",
-    "status": "available",
-    "category": "image",
-    "description": "Decode pixels, normalize orientation, re-encode and inspect",
-    "id": "image-remove-metadata"
-  },
-  {
-    "name": "Image Watermark",
-    "status": "available",
-    "category": "image",
-    "description": "Composite user text/logo and export",
-    "id": "image-watermark"
-  },
-  {
-    "name": "Batch Image Resize",
-    "status": "available",
-    "category": "image",
-    "description": "Queue shared resize engine and package outputs",
-    "id": "image-batch-resize"
-  },
-  {
-    "name": "Batch Image Rename",
-    "status": "available",
-    "category": "image",
-    "description": "Rename exported copies without changing bytes",
-    "id": "image-batch-rename"
-  },
-  {
-    "name": "Image Comparison",
-    "status": "available",
-    "category": "image",
-    "description": "Side-by-side/slider and optional pixel difference",
-    "id": "image-compare"
-  },
-  {
-    "name": "Invoice Generator",
-    "status": "available",
-    "category": "office",
-    "description": "Validated structured template and downloadable document",
-    "id": "office-invoice"
-  },
-  {
-    "name": "Quotation Generator",
-    "status": "available",
-    "category": "office",
-    "description": "Shared business template engine",
-    "id": "office-quotation"
-  },
-  {
-    "name": "Receipt Generator",
-    "status": "available",
-    "category": "office",
-    "description": "Shared receipt template and export",
-    "id": "office-receipt"
-  },
-  {
-    "name": "CV Builder",
-    "status": "available",
-    "category": "office",
-    "description": "Structured sections and paginated PDF",
-    "id": "office-cv"
-  },
-  {
-    "name": "Certificate Generator",
-    "status": "available",
-    "category": "office",
-    "description": "Layout text and optional artwork in template",
-    "id": "office-certificate"
-  },
-  {
-    "name": "QR Code Generator",
-    "status": "available",
-    "category": "office",
-    "description": "Encode supplied text locally, export image",
-    "id": "office-qr"
-  },
-  {
-    "name": "Word Counter",
-    "status": "available",
-    "category": "office",
-    "description": "Unicode-aware text segmentation",
-    "id": "office-word-count"
-  },
-  {
-    "name": "Percentage Calculator",
-    "status": "available",
-    "category": "office",
-    "description": "Pure numeric calculations",
-    "id": "office-percentage"
-  },
-  {
+    "id": "nepali-bs-to-ad",
     "name": "BS to AD Date Converter",
     "status": "available",
     "category": "nepali",
-    "description": "Lookup validated BS month-length data",
-    "id": "nepali-bs-to-ad"
+    "group": "nepali",
+    "description": "Convert validated BS dates to Gregorian AD dates."
   },
   {
+    "id": "nepali-ad-to-bs",
     "name": "AD to BS Date Converter",
     "status": "available",
     "category": "nepali",
-    "description": "Invert shared date mapping",
-    "id": "nepali-ad-to-bs"
+    "group": "nepali",
+    "description": "Convert Gregorian AD dates to Nepali BS dates."
   },
   {
+    "id": "nepali-calendar",
     "name": "Nepali Calendar",
     "status": "available",
     "category": "nepali",
-    "description": "Shared BS/AD engine renders month grid",
-    "id": "nepali-calendar"
+    "group": "nepali",
+    "description": "Browse and print BS months with paired AD dates."
   },
   {
+    "id": "nepali-preeti-to-unicode",
     "name": "Preeti to Unicode",
     "status": "available",
     "category": "nepali",
-    "description": "Context-sensitive glyph mapping and reordering",
-    "id": "nepali-preeti-to-unicode"
+    "group": "nepali",
+    "description": "Convert legacy Preeti font text into Nepali Unicode."
   },
   {
+    "id": "nepali-unicode-to-preeti",
     "name": "Unicode to Preeti",
     "status": "available",
     "category": "nepali",
-    "description": "Reverse mapping with explicit warnings",
-    "id": "nepali-unicode-to-preeti"
+    "group": "nepali",
+    "description": "Convert supported Nepali Unicode text to Preeti."
   },
   {
+    "id": "nepali-age",
     "name": "Age Calculator",
     "status": "available",
     "category": "nepali",
-    "description": "Calendar-aware difference from birth date to reference date",
-    "id": "nepali-age"
+    "group": "nepali",
+    "description": "Calculate exact age and next birthday from AD or BS."
   },
   {
+    "id": "nepali-number-words",
     "name": "Number to Words",
     "status": "available",
     "category": "nepali",
-    "description": "Rule-based English/Nepali text generation",
-    "id": "nepali-number-words"
+    "group": "nepali",
+    "description": "Spell numbers and NPR amounts in English and Nepali."
   },
   {
+    "id": "nepali-land-area",
     "name": "Nepali Land Area Converter",
     "status": "available",
     "category": "nepali",
-    "description": "Convert via canonical area using documented factors",
-    "id": "nepali-land-area"
+    "group": "nepali",
+    "description": "Convert Nepal hill and Terai land units precisely."
   },
   {
     "id": "nepali-vat",
     "name": "Nepal VAT Calculator",
+    "status": "available",
     "category": "nepali",
-    "description": "Planned VAT-inclusive and exclusive calculations with configurable 13% preset and NPR totals.",
-    "status": "available"
-  },
-  {
-    "id": "pdf-protect",
-    "name": "Protect PDF with Password",
-    "category": "pdf",
-    "description": "Protect PDF with Password",
-    "status": "available"
-  },
-  {
-    "id": "pdf-unlock",
-    "name": "Unlock PDF with Known Password",
-    "category": "pdf",
-    "description": "Unlock PDF with Known Password",
-    "status": "available"
-  },
-  {
-    "id": "pdf-metadata",
-    "name": "PDF Metadata Viewer and Remover",
-    "category": "pdf",
-    "description": "PDF Metadata Viewer and Remover",
-    "status": "available"
-  },
-  {
-    "id": "pdf-to-png",
-    "name": "PDF to PNG",
-    "category": "pdf",
-    "description": "PDF to PNG",
-    "status": "available"
-  },
-  {
-    "id": "pdf-png-to-pdf",
-    "name": "PNG to PDF",
-    "category": "pdf",
-    "description": "PNG to PDF",
-    "status": "available"
-  },
-  {
-    "id": "pdf-page-size",
-    "name": "PDF Page Size and Margin Adjustment",
-    "category": "pdf",
-    "description": "PDF Page Size and Margin Adjustment",
-    "status": "available"
-  },
-  {
-    "id": "pdf-grayscale",
-    "name": "PDF Grayscale Converter",
-    "category": "pdf",
-    "description": "PDF Grayscale Converter",
-    "status": "available"
-  },
-  {
-    "id": "pdf-contact-sheet",
-    "name": "PDF Contact Sheet Generator",
-    "category": "pdf",
-    "description": "PDF Contact Sheet Generator",
-    "status": "available"
-  },
-  {
-    "id": "image-passport",
-    "name": "Passport Size Photo Maker",
-    "category": "image",
-    "description": "Passport Size Photo Maker",
-    "status": "available"
-  },
-  {
-    "id": "image-base64",
-    "name": "Image to Base64 and Base64 to Image",
-    "category": "image",
-    "description": "Image to Base64 and Base64 to Image",
-    "status": "available"
-  },
-  {
-    "id": "image-dpi",
-    "name": "Image DPI Settings",
-    "category": "image",
-    "description": "Image DPI Settings",
-    "status": "available"
-  },
-  {
-    "id": "image-color-picker",
-    "name": "Image Color Picker",
-    "category": "image",
-    "description": "Image Color Picker",
-    "status": "available"
-  },
-  {
-    "id": "image-background-remove",
-    "name": "Image Background Removal",
-    "category": "image",
-    "description": "Image Background Removal",
-    "status": "available"
-  },
-  {
-    "id": "image-adjust",
-    "name": "Image Color and Brightness Adjustment",
-    "category": "image",
-    "description": "Image Color and Brightness Adjustment",
-    "status": "available"
-  },
-  {
-    "id": "image-flip",
-    "name": "Image Flip and Mirror",
-    "category": "image",
-    "description": "Image Flip and Mirror",
-    "status": "available"
-  },
-  {
-    "id": "image-collage",
-    "name": "Image Collage Maker",
-    "category": "image",
-    "description": "Image Collage Maker",
-    "status": "available"
+    "group": "nepali",
+    "description": "Calculate inclusive or exclusive VAT with 13% preset."
   }
 ]

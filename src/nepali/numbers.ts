@@ -1,4 +1,4 @@
-import {decimal,latinDigits,round} from '../office/calculations.ts';
+import {decimal,latinDigits,round} from '../shared/calculations.ts';
 import {neSmall} from './number-data.ts';
 export function vat(amount:string,rate:string,inclusive:boolean){const a=decimal(amount),r=decimal(rate);if(r>10000n)throw Error('rate');const net=inclusive?round(a*10000n,10000n+r):a;const tax=inclusive?a-net:round(net*r,10000n);return {net,tax,gross:net+tax}}
 const small='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
