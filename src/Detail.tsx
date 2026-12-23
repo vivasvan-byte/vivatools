@@ -9,7 +9,10 @@ import { essentialMeta } from './essential/meta';
 const EssentialTool = lazy(() => import('./essential/EssentialTool'));
 const PdfTool = lazy(() => import('./pdf/PdfTool'));
 const PdfEditor = lazy(() => import('./pdf/editor/PdfEditor'));
+const OfficeConvTool = lazy(() => import('./office-conv/OfficeConvTool'));
 const NepaliTool = lazy(() => import('./nepali/NepaliTool'));
+
+const OFFICE_CONV_IDS = ['pdf-to-word', 'word-to-pdf', 'pdf-to-excel', 'excel-to-pdf'];
 
 export default function Detail({ kind }: { kind?: string }) {
   const { id } = useParams();
@@ -17,6 +20,13 @@ export default function Detail({ kind }: { kind?: string }) {
   const t = useText();
 
   if (tool && tool.status === 'available') {
+    if (OFFICE_CONV_IDS.includes(tool.id)) {
+      return (
+        <Suspense fallback={<p className="wrap loading-msg">{t('Loading converter…', 'रूपान्तरक लोड हुँदैछ…')}</p>}>
+          <OfficeConvTool key={tool.id} id={tool.id} />
+        </Suspense>
+      );
+    }
     if (tool.id === 'pdf-edit') {
       return (
         <Suspense fallback={<p className="wrap loading-msg">{t('Loading editor…', 'सम्पादक लोड हुँदैछ…')}</p>}>

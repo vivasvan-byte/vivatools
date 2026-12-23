@@ -26,7 +26,7 @@
   {
     "id": "pdf-to-word",
     "name": "PDF to Word",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "group": "essential",
     "description": "Convert PDF documents into editable Word files."
@@ -34,7 +34,7 @@
   {
     "id": "word-to-pdf",
     "name": "Word to PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "group": "essential",
     "description": "Convert Word documents into clean PDF files."
@@ -42,7 +42,7 @@
   {
     "id": "pdf-to-excel",
     "name": "PDF to Excel",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "group": "essential",
     "description": "Extract PDF tables into Excel spreadsheets."
@@ -50,7 +50,7 @@
   {
     "id": "excel-to-pdf",
     "name": "Excel to PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "group": "essential",
     "description": "Convert Excel spreadsheets into printable PDFs."
