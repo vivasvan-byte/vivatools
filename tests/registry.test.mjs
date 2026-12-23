@@ -1,5 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const tools=JSON.parse(fs.readFileSync(new URL('../src/tools.json',import.meta.url),'utf8').replace(/^\uFEFF/,''));
-test('registry matches canonical planning IDs and all 57 verified tools are available',()=>{const plan=fs.readFileSync('TOOL_REGISTRY.md','utf8');const ids=[...plan.matchAll(/^\| ((?:pdf|image|office|nepali)-[^ ]+) \|/gm)].map(m=>m[1]);assert.equal(tools.length,57);assert.deepEqual(tools.map(t=>t.id),ids);assert.equal(new Set(ids).size,57);assert.ok(tools.every(t=>t.status===(['pdf','image','office','nepali'].includes(t.category)?'available':'planned')));for(const [category,count] of [['pdf',20],['image',20],['office',8],['nepali',9]])assert.equal(tools.filter(t=>t.category===category).length,count);});
+
+const tools = JSON.parse(
+  fs.readFileSync(new URL('../src/tools.json', import.meta.url), 'utf8').replace(/^\uFEFF/, '')
+);
+
+test('VivaTools 2.0 registry contains exactly 27 unique available tools', () => {
+  assert.equal(tools.length, 27);
+  const ids = tools.map(t => t.id);
+  assert.equal(new Set(ids).size, 27);
+  assert.ok(tools.every(t => t.status === 'available'));
+  assert.equal(tools.filter(t => t.group === 'essential').length, 12);
+  assert.equal(tools.filter(t => t.group === 'additional').length, 6);
+  assert.equal(tools.filter(t => t.group === 'nepali').length, 9);
+  assert.equal(tools.filter(t => t.category === 'pdf').length, 18);
+  assert.equal(tools.filter(t => t.category === 'nepali').length, 9);
+});

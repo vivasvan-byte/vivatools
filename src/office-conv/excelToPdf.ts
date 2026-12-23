@@ -7,6 +7,7 @@ import {
   loadConvFonts,
   pickConvFont,
   safeDrawText,
+  safeLoadOoxmlZip,
   wrapTextLines,
 } from './ooxml';
 
@@ -26,13 +27,7 @@ export type ExcelToPdfOptions = {
 };
 
 export async function parseXlsxFile(xlsxBytes: Uint8Array): Promise<ParsedWorksheet[]> {
-  const { default: JSZip } = await import('jszip');
-  let zip;
-  try {
-    zip = await JSZip.loadAsync(xlsxBytes);
-  } catch {
-    throw Error('invalid-xlsx');
-  }
+  const zip = await safeLoadOoxmlZip(xlsxBytes, 'invalid-xlsx');
 
   const wbEntry = zip.file('xl/workbook.xml');
   if (!wbEntry) throw Error('invalid-xlsx');

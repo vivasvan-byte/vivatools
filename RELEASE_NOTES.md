@@ -1,15 +1,20 @@
-# VivaTools v1.0.0
+# VivaTools 2.0.0 — Release Notes (Local QA Checkpoint)
 
-Initial public release of 57 browser-local tools: 20 PDF, 20 Image, 8 Office and 9 Nepali utilities.
+Status: **Ready for final owner release approval** (on local branch `v2-dev`; not yet merged to `main`, pushed, or deployed).
 
-- English/Nepali, responsive light/dark UI and original VivaTools branding.
-- My Toolkit favorites, reordering, recent/most visited lists and clearable local history.
-- Installable offline PWA, static-only integrity-checked caching and updates that wait for active tabs to close.
-- Local PDF/image processing, Office PDFs with embedded Nepali fonts, scannable QR codes and vetted Nepali datasets.
-- No login, document uploads, paid APIs or backend. Original input files are preserved.
+## Highlights
+- **Focused 27-Tool Catalog:** 12 Essential Document Tools, 6 Additional PDF Tools, and all 9 preserved Nepali Utilities.
+- **Premium VivaTools 2.0 UI:** Deep navy hero, electric cyan/royal blue accents, vibrant custom document SVG illustrations for all 27 tools, responsive 5/3/2 grid, dedicated Nepali Tools section, and unified light/dark workspace design.
+- **Multi-Output Result Workspace & ZIP Downloads:** Individual checkboxes (all selected by default), Select All / Deselect All, selected count & size, image thumbnails with lightbox preview, individual downloads, and lossless `STORE` ZIP downloads with progress.
+- **Upgraded JPG to PDF:** Combine all images into one PDF or convert each into a separate PDF (with ZIP download), input thumbnails & reordering, A4/Letter/Fit page sizes, Auto/Portrait/Landscape orientation, margins, and automatic EXIF orientation without JPEG recompression.
+- **Inline PDF Text Extraction:** Native selectable preview immediately below the processing area with Plain & Layout-Aware modes, Copy All, Copy Selected, per-page Copy, optional TXT download, adjustable text size, Unicode/Nepali support, and clear OCR warnings for scanned PDFs.
+- **High-Quality PDF to JPG / PNG:** Direct rendering presets (`150 DPI / 85%`, `300 DPI / 95%` default, `600 DPI / 100%`), custom JPEG quality slider, lossless PNG option, actual pixel dimensions display, sequential page rendering, and explicit memory warnings (never silently downscales).
+- **Visual PDF Editor (`pdf-edit`):** Left thumbnail sidebar, top toolbar, DPR canvas, contextual properties panel, Undo/Redo, zoom/fit controls, Draw/Type/Upload signatures, text (with lazy-loaded English & Nepali Unicode font embedding), images, shapes, freehand pen, highlighter, and lossless PDF export without rasterizing original pages.
+- **Local Office Conversions (`pdf-to-word`, `word-to-pdf`, `pdf-to-excel`, `excel-to-pdf`):** Zero new npm dependencies; built with audited `jszip`, `pdfjs-dist`, `pdf-lib`, and lazy-loaded `fontkit` + local OFL Noto fonts. Genuine OOXML `.docx`/`.xlsx` archives and selectable vector PDFs with inline editable table preview (PDF → Excel) and worksheet picker (Excel → PDF).
+- **Security & Hardening:** ZIP-bomb/entry-count/path-traversal guards on OOXML imports, SHA-256 verified offline PWA cache with automatic cleanup of old `vivatools-static-*` caches on activation, and zero external document uploads.
 
-The production ZIP contains static site files and all required processing assets/licenses. Extract and serve at an HTTP(S) origin root; do not open with file://. Source and complete Git history are available in this repository. SHA-256 checksums accompany the archive.
-
-Limits: first offline download requires internet; browser storage/API support varies. Compression is not guaranteed; certain PDF tools rasterize; background removal is limited to flat backgrounds. Calendar and Preeti ranges/ambiguities are documented. No physical-device or official passport/survey/tax certification is claimed. See README.md, OFFLINE.md and ESSENTIAL_TOOLS.md.
-
-Validation: 17 unit and 81 browser checks passed at the UI checkpoint. Release hosting verification and final URLs are tracked in PROGRESS.md; Cloudflare publication is pending account authorization until explicitly recorded as verified.
+## Known Limitations
+- Scanned image-only PDFs require OCR (not bundled).
+- Visual PDF Editor adds overlays and does not edit existing native PDF text streams or perform cryptographic redaction.
+- Complex Word elements (SmartArt, charts, text boxes) and complex Excel features (charts, pivot tables, uncached formulas) are not rendered.
+- Legacy binary `.doc` / `.xls` files are not supported (only `.docx` / `.xlsx`).

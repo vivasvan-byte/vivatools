@@ -6,6 +6,7 @@ import {
   loadConvFonts,
   pickConvFont,
   safeDrawText,
+  safeLoadOoxmlZip,
   wrapTextLines,
 } from './ooxml';
 
@@ -138,13 +139,7 @@ export async function convertWordToPdf(
   options: WordToPdfOptions = { pageSize: 'a4', margin: 48 },
   onProgress?: (done: number, total: number) => void
 ): Promise<{ blob: Blob; pages: number; warnings: string[] }> {
-  const { default: JSZip } = await import('jszip');
-  let zip;
-  try {
-    zip = await JSZip.loadAsync(docxBytes);
-  } catch {
-    throw Error('invalid-docx');
-  }
+  const zip = await safeLoadOoxmlZip(docxBytes, 'invalid-docx');
 
   const docEntry = zip.file('word/document.xml');
   if (!docEntry) throw Error('invalid-docx');

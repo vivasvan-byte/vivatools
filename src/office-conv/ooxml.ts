@@ -157,3 +157,36 @@ export const PAGE_SIZES: Record<'a4' | 'letter', [number, number]> = {
   a4: [595.28, 841.89],
   letter: [612, 792],
 };
+
+const MAX_ZIP_ENTRIES = 500;
+const MAX_ZIP_UNCOMPRESSED_BYTES = 100 * 1024 * 1024;
+
+/**
+ * Safely loads an OOXML (.docx/.xlsx) ZIP archive with entry-count,
+ * uncompressed-size (ZIP-bomb), and path-traversal guards.
+ */
+export async function safeLoadOoxmlZip(bytes: Uint8Array, errorCode: string) {
+  const { default: JSZip } = await import('jszip');
+  let zip;
+  try {
+    zip = await JSZip.loadAsync(bytes);
+  } catch {
+    throw Error(errorCode);
+  }
+  const names = Object.keys(zip.files);
+  if (names.length > MAX_ZIP_ENTRIES) throw Error(errorCode);
+
+  let totalUncompressed = 0;
+  for (const name of names) {
+    if (name.includes('..') || name.startsWith('/') || name.includes('\\')) {
+      throw Error(errorCode);
+    }
+    const entry = zip.files[name] as { _data?: { uncompressedSize?: number } };
+    const size = entry._data?.uncompressedSize;
+    if (typeof size === 'number' && Number.isFinite(size)) {
+      totalUncompressed += size;
+      if (totalUncompressed > MAX_ZIP_UNCOMPRESSED_BYTES) throw Error(errorCode);
+    }
+  }
+  return zip;
+}
