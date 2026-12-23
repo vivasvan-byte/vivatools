@@ -8,6 +8,7 @@ import { essentialMeta } from './essential/meta';
 
 const EssentialTool = lazy(() => import('./essential/EssentialTool'));
 const PdfTool = lazy(() => import('./pdf/PdfTool'));
+const PdfEditor = lazy(() => import('./pdf/editor/PdfEditor'));
 const NepaliTool = lazy(() => import('./nepali/NepaliTool'));
 
 export default function Detail({ kind }: { kind?: string }) {
@@ -16,6 +17,13 @@ export default function Detail({ kind }: { kind?: string }) {
   const t = useText();
 
   if (tool && tool.status === 'available') {
+    if (tool.id === 'pdf-edit') {
+      return (
+        <Suspense fallback={<p className="wrap loading-msg">{t('Loading editor…', 'सम्पादक लोड हुँदैछ…')}</p>}>
+          <PdfEditor key={tool.id} />
+        </Suspense>
+      );
+    }
     if (essentialMeta[tool.id]) {
       return (
         <Suspense fallback={<p className="wrap loading-msg">{t('Loading…', 'लोड हुँदैछ…')}</p>}>

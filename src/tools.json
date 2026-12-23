@@ -58,7 +58,7 @@
   {
     "id": "pdf-edit",
     "name": "Edit PDF",
-    "status": "planned",
+    "status": "available",
     "category": "pdf",
     "group": "essential",
     "description": "Add text, images, signatures, shapes, and drawings."
