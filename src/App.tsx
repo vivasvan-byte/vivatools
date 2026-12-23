@@ -19,7 +19,9 @@ export default function App() {
   const [theme, setTheme] = useState(() =>
     readPreference('viva-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   );
-  const path = useLocation().pathname;
+  const location = useLocation();
+  const path = location.pathname;
+  const isNepaliNav = path === '/' && location.hash === '#nepali-tools';
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -32,9 +34,13 @@ export default function App() {
   }, [language]);
 
   useEffect(() => {
+    if (location.hash === '#nepali-tools') {
+      document.getElementById('nepali-tools')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     window.scrollTo(0, 0);
     document.getElementById('main')?.focus({ preventScroll: true });
-  }, [path]);
+  }, [path, location.hash]);
 
   const t = (en: string, ne: string) => (language === 'ne' ? ne : en);
 
@@ -49,8 +55,8 @@ export default function App() {
               <span className="beta v2-badge">v2.0</span>
             </Link>
             <nav aria-label={t('Main navigation', 'मुख्य नेभिगेसन')}>
-              <NavLink to="/" end>{t('Tools', 'उपकरण')}</NavLink>
-              <a href="#nepali-tools">{t('Nepali', 'नेपाली')}</a>
+              <NavLink to="/" end className={path === '/' && !isNepaliNav ? 'active' : ''}>{t('Tools', 'उपकरण')}</NavLink>
+              <Link to="/#nepali-tools" className={isNepaliNav ? 'active' : ''}>{t('Nepali', 'नेपाली')}</Link>
               <NavLink to="/my-toolkit">{t('My Toolkit', 'मेरो उपकरण')}</NavLink>
               <NavLink to="/about">{t('About', 'हाम्रो बारेमा')}</NavLink>
               <NavLink to="/privacy">{t('Privacy', 'गोपनीयता')}</NavLink>
@@ -110,8 +116,19 @@ export default function App() {
 function Home() {
   const t = useText();
   const { favorites } = useToolkit();
+  const location = useLocation();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<'all' | 'essential' | 'additional' | 'nepali' | 'favorites'>('all');
+  const [filter, setFilter] = useState<'all' | 'essential' | 'additional' | 'nepali' | 'favorites'>(() =>
+    location.hash === '#nepali-tools' ? 'nepali' : 'all'
+  );
+
+  useEffect(() => {
+    if (location.hash === '#nepali-tools') {
+      setFilter('nepali');
+    } else if (location.pathname === '/') {
+      setFilter('all');
+    }
+  }, [location.pathname, location.hash]);
 
   const q = query.trim().toLowerCase();
   const matches = (tool: ToolRecord) => {
